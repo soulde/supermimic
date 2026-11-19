@@ -27,6 +27,11 @@ Available task IDs:
 
 - `SuperMimic-GenCoord-G1` — generalized coordinates representation
 - `SuperMimic-MaxCoord-G1` — maximal coordinates representation
+- `SuperMimic-GenCoord-Chocolate` — Chocolate with generalized coordinates
+- `SuperMimic-MaxCoord-Chocolate` — Chocolate with maximal coordinates
+
+See [Chocolate setup and local motion data](docs/chocolate.md) for model sources,
+motion conversion, controller settings, and validation details.
 
 Train a world model and policy:
 

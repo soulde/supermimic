@@ -1,0 +1,178 @@
+{
+  "root_body": "torso_link",
+  "root_height": 0.8632,
+  "action_scale": 0.5,
+  "control_dt": 0.02,
+  "physics_dt": 0.005,
+  "joints": {
+    "left_shoulder_pitch_joint": {
+      "default_pos": 0.0,
+      "stiffness": 10.0,
+      "damping": 1.0,
+      "effort_limit": 92.5,
+      "velocity_limit": 9.934
+    },
+    "left_shoulder_roll_joint": {
+      "default_pos": 0.5236,
+      "stiffness": 10.0,
+      "damping": 1.0,
+      "effort_limit": 75.0,
+      "velocity_limit": 12.252
+    },
+    "left_shoulder_yaw_joint": {
+      "default_pos": 0.0,
+      "stiffness": 10.0,
+      "damping": 1.0,
+      "effort_limit": 75.0,
+      "velocity_limit": 12.252
+    },
+    "left_elbow_joint": {
+      "default_pos": 0.0,
+      "stiffness": 10.0,
+      "damping": 1.0,
+      "effort_limit": 75.0,
+      "velocity_limit": 12.252
+    },
+    "right_shoulder_pitch_joint": {
+      "default_pos": 0.0,
+      "stiffness": 10.0,
+      "damping": 1.0,
+      "effort_limit": 92.5,
+      "velocity_limit": 9.934
+    },
+    "right_shoulder_roll_joint": {
+      "default_pos": -0.5236,
+      "stiffness": 10.0,
+      "damping": 1.0,
+      "effort_limit": 75.0,
+      "velocity_limit": 12.252
+    },
+    "right_shoulder_yaw_joint": {
+      "default_pos": 0.0,
+      "stiffness": 10.0,
+      "damping": 1.0,
+      "effort_limit": 75.0,
+      "velocity_limit": 12.252
+    },
+    "right_elbow_joint": {
+      "default_pos": 0.0,
+      "stiffness": 10.0,
+      "damping": 1.0,
+      "effort_limit": 75.0,
+      "velocity_limit": 12.252
+    },
+    "waist_pitch_joint": {
+      "default_pos": 0.0,
+      "stiffness": 20.0,
+      "damping": 2.0,
+      "effort_limit": 75.0,
+      "velocity_limit": 12.252
+    },
+    "waist_roll_joint": {
+      "default_pos": 0.0,
+      "stiffness": 20.0,
+      "damping": 2.0,
+      "effort_limit": 75.0,
+      "velocity_limit": 12.252
+    },
+    "waist_yaw_joint": {
+      "default_pos": 0.0,
+      "stiffness": 20.0,
+      "damping": 1.0,
+      "effort_limit": 143.0,
+      "velocity_limit": 6.3
+    },
+    "left_hip_pitch_joint": {
+      "default_pos": -0.312414,
+      "stiffness": 40.0,
+      "damping": 1.0,
+      "effort_limit": 120.0,
+      "velocity_limit": 12.252
+    },
+    "left_hip_roll_joint": {
+      "default_pos": 0.0,
+      "stiffness": 40.0,
+      "damping": 1.0,
+      "effort_limit": 120.0,
+      "velocity_limit": 12.252
+    },
+    "left_hip_yaw_joint": {
+      "default_pos": 0.0,
+      "stiffness": 40.0,
+      "damping": 1.0,
+      "effort_limit": 120.0,
+      "velocity_limit": 12.252
+    },
+    "left_knee_joint": {
+      "default_pos": 0.72955,
+      "stiffness": 40.0,
+      "damping": 1.0,
+      "effort_limit": 120.0,
+      "velocity_limit": 12.252
+    },
+    "left_ankle_pitch_joint": {
+      "default_pos": -0.40457,
+      "stiffness": 20.0,
+      "damping": 1.0,
+      "effort_limit": 75.0,
+      "velocity_limit": 12.252
+    },
+    "left_ankle_roll_joint": {
+      "default_pos": 0.0,
+      "stiffness": 20.0,
+      "damping": 1.0,
+      "effort_limit": 36.0,
+      "velocity_limit": 12.252
+    },
+    "right_hip_pitch_joint": {
+      "default_pos": -0.312414,
+      "stiffness": 40.0,
+      "damping": 1.0,
+      "effort_limit": 120.0,
+      "velocity_limit": 12.252
+    },
+    "right_hip_roll_joint": {
+      "default_pos": 0.0,
+      "stiffness": 40.0,
+      "damping": 1.0,
+      "effort_limit": 120.0,
+      "velocity_limit": 12.252
+    },
+    "right_hip_yaw_joint": {
+      "default_pos": 0.0,
+      "stiffness": 40.0,
+      "damping": 1.0,
+      "effort_limit": 120.0,
+      "velocity_limit": 12.252
+    },
+    "right_knee_joint": {
+      "default_pos": 0.72955,
+      "stiffness": 40.0,
+      "damping": 1.0,
+      "effort_limit": 120.0,
+      "velocity_limit": 12.252
+    },
+    "right_ankle_pitch_joint": {
+      "default_pos": -0.40457,
+      "stiffness": 20.0,
+      "damping": 1.0,
+      "effort_limit": 75.0,
+      "velocity_limit": 12.252
+    },
+    "right_ankle_roll_joint": {
+      "default_pos": 0.0,
+      "stiffness": 20.0,
+      "damping": 1.0,
+      "effort_limit": 36.0,
+      "velocity_limit": 12.252
+    }
+  },
+  "provenance": {
+    "model": "/home/jvwei/chocolate_training/source/chocolate_asset/description/mjcf/Chocolate.xml",
+    "model_sha256": "64bf1a2dfc94ea6e193daef7c02b76391c8805811623d0bb39ebd69c74fa4a19",
+    "limits": "/home/jvwei/chocolate_training/source/chocolate_asset/description/urdf/Chocolate.urdf",
+    "limits_sha256": "cffa11498eeb7fac8bbf1352878ceac92946a4c81a21466c9e605566718b3ae1",
+    "controller": "/home/jvwei/amp_go2-main/legged_gym/legged_gym/envs/chocolate/chocolate_amp_config.py",
+    "controller_sha256": "dc78cd631adcaca8239626d69c3c00e720314634f19da4b0ee526c27456731bb"
+  }
+}

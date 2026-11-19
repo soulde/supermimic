@@ -36,6 +36,9 @@ class TrainConfig:
     return TrainConfig(
       env=env_cfg,
       runner=SuperMimicRunnerCfg(),
+      registry_name=None
+      if task_id.endswith("-Chocolate")
+      else TrainConfig.registry_name,
     )
 
 
@@ -68,7 +71,7 @@ def main() -> None:
       args.env.commands["motion"].motion_file = os.path.expanduser(args.motion_file)
     args.registry_name = None  # avoid linking a stale registry artifact for lineage
     print(f"[INFO] Using local motion file: {args.motion_file}")
-  else:
+  elif args.registry_name:
     motion_file = download_registry_motions(args.registry_name)
     if motion_file is not None:
       args.env.commands["motion"].motion_file = motion_file

@@ -218,3 +218,7 @@ __marimo__/
 **/logs/
 **/wandb/*
 **/artifacts/
+
+# Local research dependency checkout and derived training arrays.
+.deps/
+data/**/*.npz

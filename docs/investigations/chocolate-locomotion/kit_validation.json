@@ -1,0 +1,237 @@
+[
+  {
+    "file": "11/WalkingStraightBackwards05_1_stageii.npz",
+    "selected": true,
+    "frames": 331,
+    "duration_s": 6.62,
+    "max_position_error_m": 3.65035681300363e-07,
+    "max_quaternion_dot_error": 2.117114585864499e-07,
+    "max_joint_limit_excess_rad": 0.0,
+    "median_horizontal_root_speed_m_s": 0.020751193165779114
+  },
+  {
+    "file": "291/nordic_walking03_stageii.npz",
+    "selected": false,
+    "reason": "External interaction or stylized locomotion: nordic"
+  },
+  {
+    "file": "291/walk_like_an_egyptian05_stageii.npz",
+    "selected": false,
+    "reason": "External interaction or stylized locomotion: egyptian"
+  },
+  {
+    "file": "291/walking02_stageii.npz",
+    "selected": true,
+    "frames": 342,
+    "duration_s": 6.84,
+    "max_position_error_m": 3.024345016644503e-07,
+    "max_quaternion_dot_error": 1.9421024743948578e-07,
+    "max_joint_limit_excess_rad": 0.0,
+    "median_horizontal_root_speed_m_s": 0.32614320516586304
+  },
+  {
+    "file": "3/walk_6m_straight_line06_stageii.npz",
+    "selected": true,
+    "frames": 624,
+    "duration_s": 12.48,
+    "max_position_error_m": 4.7563748709067433e-07,
+    "max_quaternion_dot_error": 1.9937590445273656e-07,
+    "max_joint_limit_excess_rad": 4.370628658989517e-08,
+    "median_horizontal_root_speed_m_s": 0.5233535766601562
+  },
+  {
+    "file": "3/walk_with_left_support06_FrqONi5_stageii.npz",
+    "selected": false,
+    "reason": "External interaction or stylized locomotion: support"
+  },
+  {
+    "file": "3/walk_with_left_support06_stageii.npz",
+    "selected": false,
+    "reason": "External interaction or stylized locomotion: support"
+  },
+  {
+    "file": "3/walk_with_left_support_table08_stageii.npz",
+    "selected": false,
+    "reason": "External interaction or stylized locomotion: support"
+  },
+  {
+    "file": "3/walk_with_right_support02_stageii.npz",
+    "selected": false,
+    "reason": "External interaction or stylized locomotion: support"
+  },
+  {
+    "file": "3/walk_with_right_support_table06_stageii.npz",
+    "selected": false,
+    "reason": "External interaction or stylized locomotion: support"
+  },
+  {
+    "file": "3/walk_with_support03_stageii.npz",
+    "selected": false,
+    "reason": "External interaction or stylized locomotion: support"
+  },
+  {
+    "file": "3/walking_forward_4steps_right_stageii.npz",
+    "selected": true,
+    "frames": 251,
+    "duration_s": 5.02,
+    "max_position_error_m": 4.934632816169099e-07,
+    "max_quaternion_dot_error": 2.0221199714676175e-07,
+    "max_joint_limit_excess_rad": 0.0,
+    "median_horizontal_root_speed_m_s": 0.24309949576854706
+  },
+  {
+    "file": "3/walking_upstairs01_stageii.npz",
+    "selected": false,
+    "reason": "External interaction or stylized locomotion: stairs"
+  },
+  {
+    "file": "314/walking_fast02_stageii.npz",
+    "selected": true,
+    "frames": 290,
+    "duration_s": 5.8,
+    "max_position_error_m": 4.391438725992458e-07,
+    "max_quaternion_dot_error": 1.9698458575412303e-07,
+    "max_joint_limit_excess_rad": 0.0,
+    "median_horizontal_root_speed_m_s": 0.022467048838734627
+  },
+  {
+    "file": "314/walking_medium04_stageii.npz",
+    "selected": true,
+    "frames": 347,
+    "duration_s": 6.94,
+    "max_position_error_m": 4.5385228701622093e-07,
+    "max_quaternion_dot_error": 2.3255163150714964e-07,
+    "max_joint_limit_excess_rad": 0.0,
+    "median_horizontal_root_speed_m_s": 0.024831224232912064
+  },
+  {
+    "file": "314/walking_slow01_stageii.npz",
+    "selected": true,
+    "frames": 408,
+    "duration_s": 8.16,
+    "max_position_error_m": 3.7946248866715937e-07,
+    "max_quaternion_dot_error": 1.7679841590734213e-07,
+    "max_joint_limit_excess_rad": 0.0,
+    "median_horizontal_root_speed_m_s": 0.10281486064195633
+  },
+  {
+    "file": "317/run02_stageii.npz",
+    "selected": true,
+    "frames": 60,
+    "duration_s": 1.2,
+    "max_position_error_m": 2.3894566643367643e-07,
+    "max_quaternion_dot_error": 2.2156275214513244e-07,
+    "max_joint_limit_excess_rad": 0.0,
+    "median_horizontal_root_speed_m_s": 2.0492539405822754
+  },
+  {
+    "file": "359/walking_run04_stageii.npz",
+    "selected": true,
+    "frames": 272,
+    "duration_s": 5.44,
+    "max_position_error_m": 3.135334909337706e-07,
+    "max_quaternion_dot_error": 2.400210239450473e-07,
+    "max_joint_limit_excess_rad": 0.0,
+    "median_horizontal_root_speed_m_s": 0.09856981039047241
+  },
+  {
+    "file": "4/WalkInCounterClockwiseCircle01_stageii.npz",
+    "selected": true,
+    "frames": 379,
+    "duration_s": 7.58,
+    "max_position_error_m": 5.702018852499213e-07,
+    "max_quaternion_dot_error": 3.0331544875750183e-07,
+    "max_joint_limit_excess_rad": 0.0,
+    "median_horizontal_root_speed_m_s": 0.5275260210037231
+  },
+  {
+    "file": "4/WalkingStraightForward09_stageii.npz",
+    "selected": true,
+    "frames": 263,
+    "duration_s": 5.26,
+    "max_position_error_m": 1.9248098692692395e-07,
+    "max_quaternion_dot_error": 2.051975906969261e-07,
+    "max_joint_limit_excess_rad": 0.0,
+    "median_horizontal_root_speed_m_s": 0.21774764358997345
+  },
+  {
+    "file": "675/walk_slow_with_handrail_table_beam_left10_stageii.npz",
+    "selected": false,
+    "reason": "External interaction or stylized locomotion: handrail"
+  },
+  {
+    "file": "675/walk_slow_with_handrail_table_beam_right05_stageii.npz",
+    "selected": false,
+    "reason": "External interaction or stylized locomotion: handrail"
+  },
+  {
+    "file": "675/walk_with_handrail_beam_left09_stageii.npz",
+    "selected": false,
+    "reason": "External interaction or stylized locomotion: handrail"
+  },
+  {
+    "file": "675/walk_with_handrail_beam_right10_stageii.npz",
+    "selected": false,
+    "reason": "External interaction or stylized locomotion: handrail"
+  },
+  {
+    "file": "675/walk_with_handrail_left02_stageii.npz",
+    "selected": false,
+    "reason": "External interaction or stylized locomotion: handrail"
+  },
+  {
+    "file": "675/walk_with_handrail_right02_stageii.npz",
+    "selected": false,
+    "reason": "External interaction or stylized locomotion: handrail"
+  },
+  {
+    "file": "675/walk_with_handrail_table_beam_left10_stageii.npz",
+    "selected": false,
+    "reason": "External interaction or stylized locomotion: handrail"
+  },
+  {
+    "file": "675/walk_with_handrail_table_beam_right08_stageii.npz",
+    "selected": false,
+    "reason": "External interaction or stylized locomotion: handrail"
+  },
+  {
+    "file": "675/walk_with_handrail_table_left003_stageii.npz",
+    "selected": false,
+    "reason": "External interaction or stylized locomotion: handrail"
+  },
+  {
+    "file": "675/walk_with_handrail_table_right010_stageii.npz",
+    "selected": false,
+    "reason": "External interaction or stylized locomotion: handrail"
+  },
+  {
+    "file": "675/walk_with_table_left02_stageii.npz",
+    "selected": false,
+    "reason": "External interaction or stylized locomotion: table"
+  },
+  {
+    "file": "675/walk_with_table_right10_stageii.npz",
+    "selected": false,
+    "reason": "External interaction or stylized locomotion: table"
+  },
+  {
+    "file": "9/WalkInClockwiseCircle01_stageii.npz",
+    "selected": true,
+    "frames": 396,
+    "duration_s": 7.92,
+    "max_position_error_m": 3.4646160856910413e-07,
+    "max_quaternion_dot_error": 2.3136332960582706e-07,
+    "max_joint_limit_excess_rad": 0.0,
+    "median_horizontal_root_speed_m_s": 0.4162917137145996
+  },
+  {
+    "file": "9/WalkingStraightForwards01_stageii.npz",
+    "selected": true,
+    "frames": 329,
+    "duration_s": 6.58,
+    "max_position_error_m": 3.0084587833434373e-07,
+    "max_quaternion_dot_error": 2.0219615926020396e-07,
+    "max_joint_limit_excess_rad": 0.0,
+    "median_horizontal_root_speed_m_s": 0.14233624935150146
+  }
+]

@@ -159,11 +159,15 @@ def _goal_obs_group() -> ObservationGroupCfg:
   )
 
 
-def gencoord_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
+def gencoord_env_cfg(
+  play: bool = False, *, base_cfg: ManagerBasedRlEnvCfg | None = None
+) -> ManagerBasedRlEnvCfg:
   """Create generalized-coordinate world model environment configuration based on G1 tracking."""
-  cfg = unitree_g1_flat_tracking_env_cfg(play=play)
-
-  cfg.commands["motion"].anchor_body_name = "pelvis"
+  if base_cfg is None:
+    cfg = unitree_g1_flat_tracking_env_cfg(play=play)
+    cfg.commands["motion"].anchor_body_name = "pelvis"
+  else:
+    cfg = base_cfg
 
   cfg.observations["actor"] = _sensor_actor_group()
 
@@ -200,13 +204,15 @@ def gencoord_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
   return cfg
 
 
-def maxcoord_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
+def maxcoord_env_cfg(
+  play: bool = False, *, base_cfg: ManagerBasedRlEnvCfg | None = None
+) -> ManagerBasedRlEnvCfg:
   """Create maximal-coordinate world model environment configuration.
 
   Extends the base gencoord_env_cfg by replacing the full_state and goal
   observation groups with per-body maximal coordinate versions.
   """
-  cfg = gencoord_env_cfg(play=play)
+  cfg = gencoord_env_cfg(play=play, base_cfg=base_cfg)
 
   # Override full state: per-body maximal coordinates
   # Layout: [body_pos(B*3), body_quat(B*4), body_lin_vel(B*3), body_ang_vel(B*3)]

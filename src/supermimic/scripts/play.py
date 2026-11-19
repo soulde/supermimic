@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import glob
+import json
 import os
 from dataclasses import dataclass
 from pathlib import Path
@@ -15,11 +16,11 @@ from mjlab.envs import ManagerBasedRlEnv
 from mjlab.rl import RslRlVecEnvWrapper
 from mjlab.tasks.registry import list_tasks, load_env_cfg
 from mjlab.tasks.tracking.mdp import MotionCommandCfg
-from mjlab.utils.torch import configure_torch_backends
 
 import supermimic.tasks  # noqa: F401
 from supermimic.runners.run_config import check_representation_matches, load_runner_cfg
 from supermimic.runners.supermimic_runner import build_actor, build_world_model
+from supermimic.scripts.train_utils import setup_device
 from supermimic.scripts.viewers import (
   SuperMimicNativeViewer,
   SuperMimicViserViewer,
@@ -33,32 +34,54 @@ from supermimic.utils.wandb_artifacts import (
 
 @dataclass
 class PlayConfig:
-  wandb_path: str
+  wandb_path: str | None = None
+  checkpoint_dir: str | None = None
+  """Local actor.pt, world_model.pt and original run_config.json, instead of W&B."""
   motion_file: str | None = None
   initial_task: Literal["motion", "velocity"] = "motion"
   """Task selected when the viewer opens. Switch live via the GUI dropdown."""
   device: str | None = None
   num_steps_rollout: int = 1000000
   viewer: Literal["auto", "native", "viser"] = "viser"
+  host: str = "127.0.0.1"
+  port: int = 8080
 
 
-def play(task_id: str, cfg: PlayConfig) -> None:
-  configure_torch_backends()
-  device = cfg.device or ("cuda:0" if torch.cuda.is_available() else "cpu")
-
-  print(f"[INFO] Loading environment: {task_id}")
-  env_cfg = load_env_cfg(task_id, play=True)
-  env_cfg.scene.num_envs = 1
-  env_cfg.observations["actor"].enable_corruption = True
+def load_play_source(cfg: PlayConfig):
+  """Load the original architecture and checkpoint source without guessing defaults."""
+  if bool(cfg.wandb_path) == bool(cfg.checkpoint_dir):
+    raise ValueError("Specify exactly one of wandb_path or checkpoint_dir")
+  if cfg.checkpoint_dir:
+    model_dir = Path(cfg.checkpoint_dir).expanduser().resolve()
+    for name in ("actor.pt", "world_model.pt", "run_config.json"):
+      if not (model_dir / name).is_file():
+        raise FileNotFoundError(model_dir / name)
+    runner_cfg = load_runner_cfg(
+      json.loads((model_dir / "run_config.json").read_text())
+    )
+    print(f"[INFO] Using local checkpoint: {model_dir}")
+    return runner_cfg, model_dir, []
 
   import wandb
 
   print(f"[INFO] Connecting to WandB run: {cfg.wandb_path}")
   run = wandb.Api().run(cfg.wandb_path)
   runner_cfg = load_runner_cfg(run.config)
+  motion_artifacts = [a for a in run.used_artifacts() if a.type == "motions"]
+  return runner_cfg, download_model_dir(run), motion_artifacts
+
+
+def play(task_id: str, cfg: PlayConfig) -> None:
+  device = setup_device(cfg.device)
+
+  print(f"[INFO] Loading environment: {task_id}")
+  env_cfg = load_env_cfg(task_id, play=True)
+  env_cfg.scene.num_envs = 1
+  env_cfg.observations["actor"].enable_corruption = True
+
+  runner_cfg, model_dir, motion_artifacts = load_play_source(cfg)
   check_representation_matches(task_id, runner_cfg.representation)
 
-  motion_artifacts = [a for a in run.used_artifacts() if a.type == "motions"]
   command_term = env_cfg.commands["motion"]
   assert isinstance(command_term, MotionCommandCfg)
   motion_names: list[str] = []
@@ -90,7 +113,6 @@ def play(task_id: str, cfg: PlayConfig) -> None:
   representation = wm.representation
   dynamics = wm.dynamics
 
-  model_dir = download_model_dir(run)
   wm.load_bundle(torch.load(model_dir / "world_model.pt", map_location=device))
   dynamics.eval()
 
@@ -120,6 +142,8 @@ def play(task_id: str, cfg: PlayConfig) -> None:
       initial_task=cfg.initial_task,
     ).run()
   else:
+    import viser
+
     SuperMimicViserViewer(
       env=env,
       actor=actor,
@@ -131,6 +155,7 @@ def play(task_id: str, cfg: PlayConfig) -> None:
       sim_context=wm.sim_context,
       task_specs=actor.task_specs,
       initial_task=cfg.initial_task,
+      viser_server=viser.ViserServer(host=cfg.host, port=cfg.port, label="SuperMimic"),
     ).run()
 
   env.close()

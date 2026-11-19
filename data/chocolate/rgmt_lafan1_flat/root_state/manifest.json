@@ -1,0 +1,207 @@
+{
+  "source": "/home/jvwei/supermimic/data/chocolate/rgmt_lafan1_flat",
+  "fps": 50,
+  "quaternion_order": "wxyz",
+  "root_body": "torso_link",
+  "joint_names": [
+    "waist_pitch_joint",
+    "waist_roll_joint",
+    "waist_yaw_joint",
+    "left_hip_pitch_joint",
+    "left_hip_roll_joint",
+    "left_hip_yaw_joint",
+    "left_knee_joint",
+    "left_ankle_pitch_joint",
+    "left_ankle_roll_joint",
+    "right_hip_pitch_joint",
+    "right_hip_roll_joint",
+    "right_hip_yaw_joint",
+    "right_knee_joint",
+    "right_ankle_pitch_joint",
+    "right_ankle_roll_joint",
+    "left_shoulder_pitch_joint",
+    "left_shoulder_roll_joint",
+    "left_shoulder_yaw_joint",
+    "left_elbow_joint",
+    "right_shoulder_pitch_joint",
+    "right_shoulder_roll_joint",
+    "right_shoulder_yaw_joint",
+    "right_elbow_joint"
+  ],
+  "files": [
+    {
+      "file": "dance1_subject1.npz",
+      "frames": 6574,
+      "source_sha256": "643b8716a43012942551da83f6b147f4c66a2789862d954be14a5937fd73ab22",
+      "output_sha256": "e69863b8b3f48df41856134f207b88193c247580dbb5d376ecc389db83740394"
+    },
+    {
+      "file": "dance1_subject2.npz",
+      "frames": 6574,
+      "source_sha256": "3d91e10f12a02a4c54f6d89d24ea28104c7c319492abbe1ac95d8b18ed7a42cd",
+      "output_sha256": "73514c9eca0d5f5142ad61672cdce0a75d6fecc955ef1bc72e88ce0e7fb6e43c"
+    },
+    {
+      "file": "dance1_subject3.npz",
+      "frames": 6574,
+      "source_sha256": "45dacb1573086cd30dad84f0621af8e0c36fb4400252cf62a237f11ff6234813",
+      "output_sha256": "27607e21f514ad5e9f1b4558d6d5aedcdc9b8752c6f1868ebc959ab7fa3d35de"
+    },
+    {
+      "file": "dance2_subject1.npz",
+      "frames": 11284,
+      "source_sha256": "b021c78059de75580d4c70fdd5a968041319f611962dab52a0e2e78dac055f13",
+      "output_sha256": "28e0c520fefda9fb01db29ba263c996156ed4ecba93c24757e837bcd718079fa"
+    },
+    {
+      "file": "dance2_subject2.npz",
+      "frames": 11284,
+      "source_sha256": "4af0a967fd4a3eddd0b44d6c3b9b365878cd7013bbcc3c1036ca3b20501d1dba",
+      "output_sha256": "baf426cb6cb70321c89511a8148adddfe02a42c200e2d6456640b465a64cff7d"
+    },
+    {
+      "file": "dance2_subject3.npz",
+      "frames": 11284,
+      "source_sha256": "8ce2a0bf0dd6a8623311c772eeb4c4dc96303ab5e7416eac12abbd981e8ec8f2",
+      "output_sha256": "cdbfc8259a0fe8b97163a5622cfd5b0d0ea9392c29fdc138307741e8ba245b3e"
+    },
+    {
+      "file": "dance2_subject4.npz",
+      "frames": 11284,
+      "source_sha256": "fbb98c9edb16b39fb3ea554d07661d637ec321e22c099f0f377baefb1dd97ddf",
+      "output_sha256": "6ea48a4571c2001ede4ae50e2fbefb9bff4652234e78932666ee5f8adfc366b9"
+    },
+    {
+      "file": "dance2_subject5.npz",
+      "frames": 11284,
+      "source_sha256": "3dd7bb4d2c02bbff242966855c1e87db620e3423961e502fbb84ed28b77bc7a1",
+      "output_sha256": "392636e8b71b1ab75be7eed09af07aa1a1c4b5d9b801272f48c69d85a8454c89"
+    },
+    {
+      "file": "fallAndGetUp1_subject1.npz",
+      "frames": 8411,
+      "source_sha256": "9dd7006297f0b80d92425815f837ff1ccde24154af1dacc8d1b71c060e2d8f9f",
+      "output_sha256": "1e15a3cd4fbad53bf4b3cc92752faa138afc19a31d0658d9d438a08925a796f1"
+    },
+    {
+      "file": "fallAndGetUp1_subject4.npz",
+      "frames": 8411,
+      "source_sha256": "584e1463d3eb2c5fee518c2dcdcd435ca7ecc67f9e4b57b870a227254a7433c8",
+      "output_sha256": "fc9f239e42d27be406bac2a9bb9bf623214f38c9c075b20685ff1c982f1713cb"
+    },
+    {
+      "file": "fallAndGetUp1_subject5.npz",
+      "frames": 8411,
+      "source_sha256": "eb6ea8e5b328bd272fe8065b432f73e38b9e87276072a4fec7c8685c671a754b",
+      "output_sha256": "342e83a0a4b5c5b5b9558793f44030ce1dd69de63ea13bd1e7ea6dc70cd78aa9"
+    },
+    {
+      "file": "fallAndGetUp2_subject2.npz",
+      "frames": 8196,
+      "source_sha256": "8634a9fdd43db3f6ce1a2a043a83fd168c7aa09ffe8c9c8ff7083b7c09d84a08",
+      "output_sha256": "23ddf095ed36f430de690623a9d7fdaf2f81f584c0e1323539b7f5fcd105d7ba"
+    },
+    {
+      "file": "fallAndGetUp2_subject3.npz",
+      "frames": 8196,
+      "source_sha256": "acaa11f720d29bf0273631cc71d017c7b9b2d4b93dd169d3585d9318bea0b21b",
+      "output_sha256": "0c40330acba2c1ad9f3bbecad7429691b3256598e2a76038454ec7f4c6d49064"
+    },
+    {
+      "file": "fallAndGetUp3_subject1.npz",
+      "frames": 5109,
+      "source_sha256": "5a101b379c2985b73b3acc40f4de425080f77de5779475e42d35ec5c8a25064b",
+      "output_sha256": "d226fe491a87debae0c91bc2d312d60e6fabdc505c9707408374a7e7bb565861"
+    },
+    {
+      "file": "fight1_subject2.npz",
+      "frames": 12244,
+      "source_sha256": "68887a03131c75fa9e7e939f335918fac85d31a2928820e2800bfc24d42658cc",
+      "output_sha256": "da6fd0b1d7037cda92823de544dbf8181627723dab1588f0ea5ea23bfedda3a2"
+    },
+    {
+      "file": "fight1_subject3.npz",
+      "frames": 12244,
+      "source_sha256": "b8ffcfd36107f4f2e7944434495f21d91e1dd5f138ae6a8dbecc96bbd0e5c40f",
+      "output_sha256": "b7c40773fd1930e136a5d6f5c6672637944e19466168ae2c15f15341e180163d"
+    },
+    {
+      "file": "fight1_subject5.npz",
+      "frames": 12244,
+      "source_sha256": "2fd2a58f31e73d033c86931d7608ac42b5f067a0fa323a4842ac7bda939b7c2e",
+      "output_sha256": "f99e877d9d2c043738b4205a522139640f085314f7f670b6005b3839909e2862"
+    },
+    {
+      "file": "ground1_subject1.npz",
+      "frames": 7903,
+      "source_sha256": "652e41d2da2ea0047031f3a7013595465c0970e689c4f64705a36c6f07336ede",
+      "output_sha256": "06de00a434cdc9ba08a8b03e328bee95d19455a4b6ba26642538b7b986b1213b"
+    },
+    {
+      "file": "ground1_subject4.npz",
+      "frames": 7903,
+      "source_sha256": "62d1090d7524ac18ed69ea8e14ece20297bd78d703997c405858957a7ba159ee",
+      "output_sha256": "4e23b96a2985eb179ef234d846332e2238a41995130f6345eea0c54daf45cbfe"
+    },
+    {
+      "file": "ground1_subject5.npz",
+      "frames": 7903,
+      "source_sha256": "0dddfa89486029cab7bde946f04bfdd44005e7a97580e517b00ccd62f875c73d",
+      "output_sha256": "1f999129968a676dfdb9ebcba5670953ac8b6981bba8b45d01e1320a544602e5"
+    },
+    {
+      "file": "ground2_subject2.npz",
+      "frames": 9249,
+      "source_sha256": "2efeca0f0110539fa17ded80594c55d015b5be29305ff08d03560d6f71220ea1",
+      "output_sha256": "02fdf003cb969c3aa238d90ffca8c2d502a7d82f867e980d94c5eeb2c200caa2"
+    },
+    {
+      "file": "ground2_subject3.npz",
+      "frames": 9249,
+      "source_sha256": "8a1a45a3c9a9cbae96f12b20ce6cecda2282b6df0e64403fc9a7a405747b1266",
+      "output_sha256": "41883441252f039284afe07248f48c1dfaf404f2291016aed23c9de8c2cf2a26"
+    },
+    {
+      "file": "jumps1_subject1.npz",
+      "frames": 12223,
+      "source_sha256": "1810ac7f8369db2d8ce602bd259ee0178e228c241293e7b03e5f4a562b5340c8",
+      "output_sha256": "6e760a4d026fd4544c173967716adee055beb8851ba835181189af880e085943"
+    },
+    {
+      "file": "jumps1_subject2.npz",
+      "frames": 12223,
+      "source_sha256": "89fbe2136abcfadf393b9d73d27a29d2a50a91667e84731a0e04d6273f487ccf",
+      "output_sha256": "0feaeafb8b69b92a094fef0a153f840d452fc3c77623afa002a98992d0d3ad7b"
+    },
+    {
+      "file": "jumps1_subject5.npz",
+      "frames": 12223,
+      "source_sha256": "edb0e3e3d1d7506548fe6e4b30be80c6383a5030e9ea9ed2799b5446c314d9fe",
+      "output_sha256": "82e13de25e4ef9c1328307ee4936331f03e12e7f802074bb4e48dbc359f11b19"
+    },
+    {
+      "file": "run2_subject4.npz",
+      "frames": 12241,
+      "source_sha256": "b662b7a728847711cf9788148e9f4afe71a0eace8ac023ef3640bcbbde3277b9",
+      "output_sha256": "712f448795fc51bb2fe5371316205eca426eba1b786d635ab46be7b5b276e133"
+    },
+    {
+      "file": "sprint1_subject2.npz",
+      "frames": 13656,
+      "source_sha256": "f249e5825ffc4e8830b7bd68096862ce9f51ace3acd6bbef2a23d9d4f333f79f",
+      "output_sha256": "1725097896575615ea91679114d28eff8dd2049c52e2ad86768c92f7702e675f"
+    },
+    {
+      "file": "sprint1_subject4.npz",
+      "frames": 13656,
+      "source_sha256": "835d6b0b5a3dfd1fc0914692fb42dda14341781a827d30f327cfcc339999cd39",
+      "output_sha256": "0bdc9f6c77a41df0a19843adb15e8d6c3e49aabada8c30da39497f8bed50781b"
+    },
+    {
+      "file": "walk1_subject1.npz",
+      "frames": 13066,
+      "source_sha256": "99bb9b8c1b51bc2b43dc1760cea70ab789b3be006c8eeb1ea9b182ffe7a079a2",
+      "output_sha256": "bb08050912eaa823a77178c456c623a580b76a3643184e5aafd52372a1f83dbc"
+    }
+  ]
+}

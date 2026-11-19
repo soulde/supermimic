@@ -1,0 +1,13 @@
+{
+  "loader_passed": true,
+  "clips": 56,
+  "frames": 463128,
+  "minutes": 154.376,
+  "locomotion_clips": 31,
+  "locomotion_minutes": 74.88133333333333,
+  "locomotion_duration_fraction": 0.48505812647907276,
+  "old_locomotion_duration_fraction": 0.18075732644459178,
+  "sha256_verified_files": 56,
+  "new_source_files": 27,
+  "training_started": false
+}

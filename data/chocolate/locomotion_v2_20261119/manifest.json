@@ -1,0 +1,932 @@
+{
+  "summary": {
+    "clips": 56,
+    "added_clips": 27,
+    "frames": 463128,
+    "duration_s": 9262.56,
+    "fps": 50
+  },
+  "base_dataset": "/home/jvwei/supermimic/data/chocolate/rgmt_lafan1_flat",
+  "selection": "Preserve original clips; add missing LaFAN locomotion identities and KIT gaits without stairs, supports, handrails, props or stylized walking. Category and model checks, not a visual/physics feasibility certification.",
+  "files": [
+    {
+      "file": "dance1_subject1.npz",
+      "source": "/home/jvwei/supermimic/data/chocolate/rgmt_lafan1_flat/root_state/dance1_subject1.npz",
+      "group": "base",
+      "frames": 6574,
+      "duration_s": 131.48,
+      "source_sha256": "e69863b8b3f48df41856134f207b88193c247580dbb5d376ecc389db83740394",
+      "output_sha256": "e69863b8b3f48df41856134f207b88193c247580dbb5d376ecc389db83740394",
+      "validation": null
+    },
+    {
+      "file": "dance1_subject2.npz",
+      "source": "/home/jvwei/supermimic/data/chocolate/rgmt_lafan1_flat/root_state/dance1_subject2.npz",
+      "group": "base",
+      "frames": 6574,
+      "duration_s": 131.48,
+      "source_sha256": "73514c9eca0d5f5142ad61672cdce0a75d6fecc955ef1bc72e88ce0e7fb6e43c",
+      "output_sha256": "73514c9eca0d5f5142ad61672cdce0a75d6fecc955ef1bc72e88ce0e7fb6e43c",
+      "validation": null
+    },
+    {
+      "file": "dance1_subject3.npz",
+      "source": "/home/jvwei/supermimic/data/chocolate/rgmt_lafan1_flat/root_state/dance1_subject3.npz",
+      "group": "base",
+      "frames": 6574,
+      "duration_s": 131.48,
+      "source_sha256": "27607e21f514ad5e9f1b4558d6d5aedcdc9b8752c6f1868ebc959ab7fa3d35de",
+      "output_sha256": "27607e21f514ad5e9f1b4558d6d5aedcdc9b8752c6f1868ebc959ab7fa3d35de",
+      "validation": null
+    },
+    {
+      "file": "dance2_subject1.npz",
+      "source": "/home/jvwei/supermimic/data/chocolate/rgmt_lafan1_flat/root_state/dance2_subject1.npz",
+      "group": "base",
+      "frames": 11284,
+      "duration_s": 225.68,
+      "source_sha256": "28e0c520fefda9fb01db29ba263c996156ed4ecba93c24757e837bcd718079fa",
+      "output_sha256": "28e0c520fefda9fb01db29ba263c996156ed4ecba93c24757e837bcd718079fa",
+      "validation": null
+    },
+    {
+      "file": "dance2_subject2.npz",
+      "source": "/home/jvwei/supermimic/data/chocolate/rgmt_lafan1_flat/root_state/dance2_subject2.npz",
+      "group": "base",
+      "frames": 11284,
+      "duration_s": 225.68,
+      "source_sha256": "baf426cb6cb70321c89511a8148adddfe02a42c200e2d6456640b465a64cff7d",
+      "output_sha256": "baf426cb6cb70321c89511a8148adddfe02a42c200e2d6456640b465a64cff7d",
+      "validation": null
+    },
+    {
+      "file": "dance2_subject3.npz",
+      "source": "/home/jvwei/supermimic/data/chocolate/rgmt_lafan1_flat/root_state/dance2_subject3.npz",
+      "group": "base",
+      "frames": 11284,
+      "duration_s": 225.68,
+      "source_sha256": "cdbfc8259a0fe8b97163a5622cfd5b0d0ea9392c29fdc138307741e8ba245b3e",
+      "output_sha256": "cdbfc8259a0fe8b97163a5622cfd5b0d0ea9392c29fdc138307741e8ba245b3e",
+      "validation": null
+    },
+    {
+      "file": "dance2_subject4.npz",
+      "source": "/home/jvwei/supermimic/data/chocolate/rgmt_lafan1_flat/root_state/dance2_subject4.npz",
+      "group": "base",
+      "frames": 11284,
+      "duration_s": 225.68,
+      "source_sha256": "6ea48a4571c2001ede4ae50e2fbefb9bff4652234e78932666ee5f8adfc366b9",
+      "output_sha256": "6ea48a4571c2001ede4ae50e2fbefb9bff4652234e78932666ee5f8adfc366b9",
+      "validation": null
+    },
+    {
+      "file": "dance2_subject5.npz",
+      "source": "/home/jvwei/supermimic/data/chocolate/rgmt_lafan1_flat/root_state/dance2_subject5.npz",
+      "group": "base",
+      "frames": 11284,
+      "duration_s": 225.68,
+      "source_sha256": "392636e8b71b1ab75be7eed09af07aa1a1c4b5d9b801272f48c69d85a8454c89",
+      "output_sha256": "392636e8b71b1ab75be7eed09af07aa1a1c4b5d9b801272f48c69d85a8454c89",
+      "validation": null
+    },
+    {
+      "file": "fallAndGetUp1_subject1.npz",
+      "source": "/home/jvwei/supermimic/data/chocolate/rgmt_lafan1_flat/root_state/fallAndGetUp1_subject1.npz",
+      "group": "base",
+      "frames": 8411,
+      "duration_s": 168.22,
+      "source_sha256": "1e15a3cd4fbad53bf4b3cc92752faa138afc19a31d0658d9d438a08925a796f1",
+      "output_sha256": "1e15a3cd4fbad53bf4b3cc92752faa138afc19a31d0658d9d438a08925a796f1",
+      "validation": null
+    },
+    {
+      "file": "fallAndGetUp1_subject4.npz",
+      "source": "/home/jvwei/supermimic/data/chocolate/rgmt_lafan1_flat/root_state/fallAndGetUp1_subject4.npz",
+      "group": "base",
+      "frames": 8411,
+      "duration_s": 168.22,
+      "source_sha256": "fc9f239e42d27be406bac2a9bb9bf623214f38c9c075b20685ff1c982f1713cb",
+      "output_sha256": "fc9f239e42d27be406bac2a9bb9bf623214f38c9c075b20685ff1c982f1713cb",
+      "validation": null
+    },
+    {
+      "file": "fallAndGetUp1_subject5.npz",
+      "source": "/home/jvwei/supermimic/data/chocolate/rgmt_lafan1_flat/root_state/fallAndGetUp1_subject5.npz",
+      "group": "base",
+      "frames": 8411,
+      "duration_s": 168.22,
+      "source_sha256": "342e83a0a4b5c5b5b9558793f44030ce1dd69de63ea13bd1e7ea6dc70cd78aa9",
+      "output_sha256": "342e83a0a4b5c5b5b9558793f44030ce1dd69de63ea13bd1e7ea6dc70cd78aa9",
+      "validation": null
+    },
+    {
+      "file": "fallAndGetUp2_subject2.npz",
+      "source": "/home/jvwei/supermimic/data/chocolate/rgmt_lafan1_flat/root_state/fallAndGetUp2_subject2.npz",
+      "group": "base",
+      "frames": 8196,
+      "duration_s": 163.92,
+      "source_sha256": "23ddf095ed36f430de690623a9d7fdaf2f81f584c0e1323539b7f5fcd105d7ba",
+      "output_sha256": "23ddf095ed36f430de690623a9d7fdaf2f81f584c0e1323539b7f5fcd105d7ba",
+      "validation": null
+    },
+    {
+      "file": "fallAndGetUp2_subject3.npz",
+      "source": "/home/jvwei/supermimic/data/chocolate/rgmt_lafan1_flat/root_state/fallAndGetUp2_subject3.npz",
+      "group": "base",
+      "frames": 8196,
+      "duration_s": 163.92,
+      "source_sha256": "0c40330acba2c1ad9f3bbecad7429691b3256598e2a76038454ec7f4c6d49064",
+      "output_sha256": "0c40330acba2c1ad9f3bbecad7429691b3256598e2a76038454ec7f4c6d49064",
+      "validation": null
+    },
+    {
+      "file": "fallAndGetUp3_subject1.npz",
+      "source": "/home/jvwei/supermimic/data/chocolate/rgmt_lafan1_flat/root_state/fallAndGetUp3_subject1.npz",
+      "group": "base",
+      "frames": 5109,
+      "duration_s": 102.18,
+      "source_sha256": "d226fe491a87debae0c91bc2d312d60e6fabdc505c9707408374a7e7bb565861",
+      "output_sha256": "d226fe491a87debae0c91bc2d312d60e6fabdc505c9707408374a7e7bb565861",
+      "validation": null
+    },
+    {
+      "file": "fight1_subject2.npz",
+      "source": "/home/jvwei/supermimic/data/chocolate/rgmt_lafan1_flat/root_state/fight1_subject2.npz",
+      "group": "base",
+      "frames": 12244,
+      "duration_s": 244.88,
+      "source_sha256": "da6fd0b1d7037cda92823de544dbf8181627723dab1588f0ea5ea23bfedda3a2",
+      "output_sha256": "da6fd0b1d7037cda92823de544dbf8181627723dab1588f0ea5ea23bfedda3a2",
+      "validation": null
+    },
+    {
+      "file": "fight1_subject3.npz",
+      "source": "/home/jvwei/supermimic/data/chocolate/rgmt_lafan1_flat/root_state/fight1_subject3.npz",
+      "group": "base",
+      "frames": 12244,
+      "duration_s": 244.88,
+      "source_sha256": "b7c40773fd1930e136a5d6f5c6672637944e19466168ae2c15f15341e180163d",
+      "output_sha256": "b7c40773fd1930e136a5d6f5c6672637944e19466168ae2c15f15341e180163d",
+      "validation": null
+    },
+    {
+      "file": "fight1_subject5.npz",
+      "source": "/home/jvwei/supermimic/data/chocolate/rgmt_lafan1_flat/root_state/fight1_subject5.npz",
+      "group": "base",
+      "frames": 12244,
+      "duration_s": 244.88,
+      "source_sha256": "f99e877d9d2c043738b4205a522139640f085314f7f670b6005b3839909e2862",
+      "output_sha256": "f99e877d9d2c043738b4205a522139640f085314f7f670b6005b3839909e2862",
+      "validation": null
+    },
+    {
+      "file": "ground1_subject1.npz",
+      "source": "/home/jvwei/supermimic/data/chocolate/rgmt_lafan1_flat/root_state/ground1_subject1.npz",
+      "group": "base",
+      "frames": 7903,
+      "duration_s": 158.06,
+      "source_sha256": "06de00a434cdc9ba08a8b03e328bee95d19455a4b6ba26642538b7b986b1213b",
+      "output_sha256": "06de00a434cdc9ba08a8b03e328bee95d19455a4b6ba26642538b7b986b1213b",
+      "validation": null
+    },
+    {
+      "file": "ground1_subject4.npz",
+      "source": "/home/jvwei/supermimic/data/chocolate/rgmt_lafan1_flat/root_state/ground1_subject4.npz",
+      "group": "base",
+      "frames": 7903,
+      "duration_s": 158.06,
+      "source_sha256": "4e23b96a2985eb179ef234d846332e2238a41995130f6345eea0c54daf45cbfe",
+      "output_sha256": "4e23b96a2985eb179ef234d846332e2238a41995130f6345eea0c54daf45cbfe",
+      "validation": null
+    },
+    {
+      "file": "ground1_subject5.npz",
+      "source": "/home/jvwei/supermimic/data/chocolate/rgmt_lafan1_flat/root_state/ground1_subject5.npz",
+      "group": "base",
+      "frames": 7903,
+      "duration_s": 158.06,
+      "source_sha256": "1f999129968a676dfdb9ebcba5670953ac8b6981bba8b45d01e1320a544602e5",
+      "output_sha256": "1f999129968a676dfdb9ebcba5670953ac8b6981bba8b45d01e1320a544602e5",
+      "validation": null
+    },
+    {
+      "file": "ground2_subject2.npz",
+      "source": "/home/jvwei/supermimic/data/chocolate/rgmt_lafan1_flat/root_state/ground2_subject2.npz",
+      "group": "base",
+      "frames": 9249,
+      "duration_s": 184.98,
+      "source_sha256": "02fdf003cb969c3aa238d90ffca8c2d502a7d82f867e980d94c5eeb2c200caa2",
+      "output_sha256": "02fdf003cb969c3aa238d90ffca8c2d502a7d82f867e980d94c5eeb2c200caa2",
+      "validation": null
+    },
+    {
+      "file": "ground2_subject3.npz",
+      "source": "/home/jvwei/supermimic/data/chocolate/rgmt_lafan1_flat/root_state/ground2_subject3.npz",
+      "group": "base",
+      "frames": 9249,
+      "duration_s": 184.98,
+      "source_sha256": "41883441252f039284afe07248f48c1dfaf404f2291016aed23c9de8c2cf2a26",
+      "output_sha256": "41883441252f039284afe07248f48c1dfaf404f2291016aed23c9de8c2cf2a26",
+      "validation": null
+    },
+    {
+      "file": "jumps1_subject1.npz",
+      "source": "/home/jvwei/supermimic/data/chocolate/rgmt_lafan1_flat/root_state/jumps1_subject1.npz",
+      "group": "base",
+      "frames": 12223,
+      "duration_s": 244.46,
+      "source_sha256": "6e760a4d026fd4544c173967716adee055beb8851ba835181189af880e085943",
+      "output_sha256": "6e760a4d026fd4544c173967716adee055beb8851ba835181189af880e085943",
+      "validation": null
+    },
+    {
+      "file": "jumps1_subject2.npz",
+      "source": "/home/jvwei/supermimic/data/chocolate/rgmt_lafan1_flat/root_state/jumps1_subject2.npz",
+      "group": "base",
+      "frames": 12223,
+      "duration_s": 244.46,
+      "source_sha256": "0feaeafb8b69b92a094fef0a153f840d452fc3c77623afa002a98992d0d3ad7b",
+      "output_sha256": "0feaeafb8b69b92a094fef0a153f840d452fc3c77623afa002a98992d0d3ad7b",
+      "validation": null
+    },
+    {
+      "file": "jumps1_subject5.npz",
+      "source": "/home/jvwei/supermimic/data/chocolate/rgmt_lafan1_flat/root_state/jumps1_subject5.npz",
+      "group": "base",
+      "frames": 12223,
+      "duration_s": 244.46,
+      "source_sha256": "82e13de25e4ef9c1328307ee4936331f03e12e7f802074bb4e48dbc359f11b19",
+      "output_sha256": "82e13de25e4ef9c1328307ee4936331f03e12e7f802074bb4e48dbc359f11b19",
+      "validation": null
+    },
+    {
+      "file": "run2_subject4.npz",
+      "source": "/home/jvwei/supermimic/data/chocolate/rgmt_lafan1_flat/root_state/run2_subject4.npz",
+      "group": "base",
+      "frames": 12241,
+      "duration_s": 244.82,
+      "source_sha256": "712f448795fc51bb2fe5371316205eca426eba1b786d635ab46be7b5b276e133",
+      "output_sha256": "712f448795fc51bb2fe5371316205eca426eba1b786d635ab46be7b5b276e133",
+      "validation": null
+    },
+    {
+      "file": "sprint1_subject2.npz",
+      "source": "/home/jvwei/supermimic/data/chocolate/rgmt_lafan1_flat/root_state/sprint1_subject2.npz",
+      "group": "base",
+      "frames": 13656,
+      "duration_s": 273.12,
+      "source_sha256": "1725097896575615ea91679114d28eff8dd2049c52e2ad86768c92f7702e675f",
+      "output_sha256": "1725097896575615ea91679114d28eff8dd2049c52e2ad86768c92f7702e675f",
+      "validation": null
+    },
+    {
+      "file": "sprint1_subject4.npz",
+      "source": "/home/jvwei/supermimic/data/chocolate/rgmt_lafan1_flat/root_state/sprint1_subject4.npz",
+      "group": "base",
+      "frames": 13656,
+      "duration_s": 273.12,
+      "source_sha256": "0bdc9f6c77a41df0a19843adb15e8d6c3e49aabada8c30da39497f8bed50781b",
+      "output_sha256": "0bdc9f6c77a41df0a19843adb15e8d6c3e49aabada8c30da39497f8bed50781b",
+      "validation": null
+    },
+    {
+      "file": "walk1_subject1.npz",
+      "source": "/home/jvwei/supermimic/data/chocolate/rgmt_lafan1_flat/root_state/walk1_subject1.npz",
+      "group": "base",
+      "frames": 13066,
+      "duration_s": 261.32,
+      "source_sha256": "bb08050912eaa823a77178c456c623a580b76a3643184e5aafd52372a1f83dbc",
+      "output_sha256": "bb08050912eaa823a77178c456c623a580b76a3643184e5aafd52372a1f83dbc",
+      "validation": null
+    },
+    {
+      "file": "run1_subject2.npz",
+      "source": "/home/jvwei/datasets/lafan1_retargeted/chocolate_all_20261024/amp_npz50/run1_subject2.npz",
+      "group": "lafan_added",
+      "frames": 11891,
+      "duration_s": 237.82,
+      "source_sha256": "a1684dc87a655667d33947da28263c12bc39a3fa7e035fb8e8c9d4a58b24a08a",
+      "output_sha256": "492d747a4ef312609b35de7437a1f4f07bf1e078743b0daf2be4a5ce7d926159",
+      "validation": {
+        "file": "run1_subject2.npz",
+        "frames": 11891,
+        "duration_s": 237.82,
+        "already_present": false,
+        "same_existing_joint_data": null,
+        "max_tracked_position_error_m": 4.140354936538193e-07,
+        "max_quat_dot_error": 2.125134823671715e-07,
+        "out_of_limit_frame_fraction": 0.0,
+        "max_joint_limit_excess_rad": 0.0
+      }
+    },
+    {
+      "file": "run1_subject5.npz",
+      "source": "/home/jvwei/datasets/lafan1_retargeted/chocolate_all_20261024/amp_npz50/run1_subject5.npz",
+      "group": "lafan_added",
+      "frames": 11891,
+      "duration_s": 237.82,
+      "source_sha256": "85135463930bfabe1430f4c40c8c3ffe6e8b5c7342366eaae30901423b597c87",
+      "output_sha256": "b70e31fd87007c17a65814f04b5bc608cdebe468e82ff6aadaa7d3baf0b63bdb",
+      "validation": {
+        "file": "run1_subject5.npz",
+        "frames": 11891,
+        "duration_s": 237.82,
+        "already_present": false,
+        "same_existing_joint_data": null,
+        "max_tracked_position_error_m": 4.106419924099214e-07,
+        "max_quat_dot_error": 2.1305749298150545e-07,
+        "out_of_limit_frame_fraction": 0.0,
+        "max_joint_limit_excess_rad": 0.0
+      }
+    },
+    {
+      "file": "run2_subject1.npz",
+      "source": "/home/jvwei/datasets/lafan1_retargeted/chocolate_all_20261024/amp_npz50/run2_subject1.npz",
+      "group": "lafan_added",
+      "frames": 12241,
+      "duration_s": 244.82,
+      "source_sha256": "26c8f61a17b1ca5d6a9319627434323cd426231ea08a5130a44e2edba274a418",
+      "output_sha256": "342436043a8f0dc889098a01a0fb7b3ac4eb61ad00d8e6724aa110296c4ac3a5",
+      "validation": {
+        "file": "run2_subject1.npz",
+        "frames": 12241,
+        "duration_s": 244.82,
+        "already_present": false,
+        "same_existing_joint_data": null,
+        "max_tracked_position_error_m": 4.200214256400159e-07,
+        "max_quat_dot_error": 1.9148074636987644e-07,
+        "out_of_limit_frame_fraction": 0.0,
+        "max_joint_limit_excess_rad": 0.0
+      }
+    },
+    {
+      "file": "walk1_subject2.npz",
+      "source": "/home/jvwei/datasets/lafan1_retargeted/chocolate_all_20261024/amp_npz50/walk1_subject2.npz",
+      "group": "lafan_added",
+      "frames": 13066,
+      "duration_s": 261.32,
+      "source_sha256": "f1a49c70aeb43f388a8878382a63dbcddf6eb6cb07e3e9cd619f161b3a5d7544",
+      "output_sha256": "7c5e0c2a4854df967e410f7ae885a2ca4549c1ce6d33ca0c13aeff5f7d90d67e",
+      "validation": {
+        "file": "walk1_subject2.npz",
+        "frames": 13066,
+        "duration_s": 261.32,
+        "already_present": false,
+        "same_existing_joint_data": null,
+        "max_tracked_position_error_m": 5.59608249517396e-07,
+        "max_quat_dot_error": 2.4545448695789673e-07,
+        "out_of_limit_frame_fraction": 0.0,
+        "max_joint_limit_excess_rad": 0.0
+      }
+    },
+    {
+      "file": "walk1_subject5.npz",
+      "source": "/home/jvwei/datasets/lafan1_retargeted/chocolate_all_20261024/amp_npz50/walk1_subject5.npz",
+      "group": "lafan_added",
+      "frames": 13066,
+      "duration_s": 261.32,
+      "source_sha256": "d2223bbad716a556af7ac6baa2ce37ae900963918552a8c0f18595f3206b3217",
+      "output_sha256": "2277320ed1de0ec296e69f8186b2a1d7d6f8df3ff502a534fc17eb06a7e6e494",
+      "validation": {
+        "file": "walk1_subject5.npz",
+        "frames": 13066,
+        "duration_s": 261.32,
+        "already_present": false,
+        "same_existing_joint_data": null,
+        "max_tracked_position_error_m": 4.045330435353822e-07,
+        "max_quat_dot_error": 2.0637714004401175e-07,
+        "out_of_limit_frame_fraction": 0.0,
+        "max_joint_limit_excess_rad": 0.0
+      }
+    },
+    {
+      "file": "walk2_subject1.npz",
+      "source": "/home/jvwei/datasets/lafan1_retargeted/chocolate_all_20261024/amp_npz50/walk2_subject1.npz",
+      "group": "lafan_added",
+      "frames": 11909,
+      "duration_s": 238.18,
+      "source_sha256": "c57dbee2787135e62fbfe30709ee2644878e22d156739109e2c92c2176ffc374",
+      "output_sha256": "4db89219073e2be782b0d945e4ff908486427d52c42289037d721dee4bb3932b",
+      "validation": {
+        "file": "walk2_subject1.npz",
+        "frames": 11909,
+        "duration_s": 238.18,
+        "already_present": false,
+        "same_existing_joint_data": null,
+        "max_tracked_position_error_m": 4.485219937677698e-07,
+        "max_quat_dot_error": 2.1762975177530564e-07,
+        "out_of_limit_frame_fraction": 0.0,
+        "max_joint_limit_excess_rad": 4.370628658989517e-08
+      }
+    },
+    {
+      "file": "walk2_subject3.npz",
+      "source": "/home/jvwei/datasets/lafan1_retargeted/chocolate_all_20261024/amp_npz50/walk2_subject3.npz",
+      "group": "lafan_added",
+      "frames": 11909,
+      "duration_s": 238.18,
+      "source_sha256": "a65911a7f8064b22a57790051f9dea277294dbd412b0c68530477b4eebd2370f",
+      "output_sha256": "2f6f27b8a259c4617572e6c805f7595e21b3fea98166f849c1d0515b6331ef27",
+      "validation": {
+        "file": "walk2_subject3.npz",
+        "frames": 11909,
+        "duration_s": 238.18,
+        "already_present": false,
+        "same_existing_joint_data": null,
+        "max_tracked_position_error_m": 4.074079490296034e-07,
+        "max_quat_dot_error": 2.2403356081390768e-07,
+        "out_of_limit_frame_fraction": 0.0,
+        "max_joint_limit_excess_rad": 0.0
+      }
+    },
+    {
+      "file": "walk2_subject4.npz",
+      "source": "/home/jvwei/datasets/lafan1_retargeted/chocolate_all_20261024/amp_npz50/walk2_subject4.npz",
+      "group": "lafan_added",
+      "frames": 11909,
+      "duration_s": 238.18,
+      "source_sha256": "4f283647cb4ea3e7cf25dac7870884b3f6a34ddba80348e94761497729e050ab",
+      "output_sha256": "4bf149315dbd0121a05a3f1346abbf9bc5177313d087c3b264d85d36c91a6e0f",
+      "validation": {
+        "file": "walk2_subject4.npz",
+        "frames": 11909,
+        "duration_s": 238.18,
+        "already_present": false,
+        "same_existing_joint_data": null,
+        "max_tracked_position_error_m": 4.916916136465943e-07,
+        "max_quat_dot_error": 2.0014888413300014e-07,
+        "out_of_limit_frame_fraction": 0.0,
+        "max_joint_limit_excess_rad": 0.0
+      }
+    },
+    {
+      "file": "walk3_subject1.npz",
+      "source": "/home/jvwei/datasets/lafan1_retargeted/chocolate_all_20261024/amp_npz50/walk3_subject1.npz",
+      "group": "lafan_added",
+      "frames": 12331,
+      "duration_s": 246.62,
+      "source_sha256": "9801622d90cdca41ad005e3841d735548fc43e4058db616aeb87a77c3b0b1014",
+      "output_sha256": "110cc69c342446f747e8df3512494f968d8b6d48f93317c91cb725c39eed4664",
+      "validation": {
+        "file": "walk3_subject1.npz",
+        "frames": 12331,
+        "duration_s": 246.62,
+        "already_present": false,
+        "same_existing_joint_data": null,
+        "max_tracked_position_error_m": 3.470702540364634e-07,
+        "max_quat_dot_error": 2.2300899904514893e-07,
+        "out_of_limit_frame_fraction": 0.0,
+        "max_joint_limit_excess_rad": 0.0
+      }
+    },
+    {
+      "file": "walk3_subject2.npz",
+      "source": "/home/jvwei/datasets/lafan1_retargeted/chocolate_all_20261024/amp_npz50/walk3_subject2.npz",
+      "group": "lafan_added",
+      "frames": 12331,
+      "duration_s": 246.62,
+      "source_sha256": "4ebe6e1279d9bdb20c8328703683c4c477528e70e679f2a44a480fbd5abf9035",
+      "output_sha256": "b9aa14e92caac04277ed6cdd06d715a23e41daddb91c9e8c0a985e844dba8f49",
+      "validation": {
+        "file": "walk3_subject2.npz",
+        "frames": 12331,
+        "duration_s": 246.62,
+        "already_present": false,
+        "same_existing_joint_data": null,
+        "max_tracked_position_error_m": 3.1108637621457547e-07,
+        "max_quat_dot_error": 2.4251892749571624e-07,
+        "out_of_limit_frame_fraction": 0.0,
+        "max_joint_limit_excess_rad": 0.0
+      }
+    },
+    {
+      "file": "walk3_subject3.npz",
+      "source": "/home/jvwei/datasets/lafan1_retargeted/chocolate_all_20261024/amp_npz50/walk3_subject3.npz",
+      "group": "lafan_added",
+      "frames": 12331,
+      "duration_s": 246.62,
+      "source_sha256": "52514da656571e08a4dbb0db7ad194beaa608bfecee359165d6b3d0653746026",
+      "output_sha256": "5000459f812122865e17df4884c4bb81ee696b35214b02b4ae0ddf5465091e39",
+      "validation": {
+        "file": "walk3_subject3.npz",
+        "frames": 12331,
+        "duration_s": 246.62,
+        "already_present": false,
+        "same_existing_joint_data": null,
+        "max_tracked_position_error_m": 3.420531910353075e-07,
+        "max_quat_dot_error": 2.630648279211556e-07,
+        "out_of_limit_frame_fraction": 0.0,
+        "max_joint_limit_excess_rad": 0.0
+      }
+    },
+    {
+      "file": "walk3_subject4.npz",
+      "source": "/home/jvwei/datasets/lafan1_retargeted/chocolate_all_20261024/amp_npz50/walk3_subject4.npz",
+      "group": "lafan_added",
+      "frames": 12331,
+      "duration_s": 246.62,
+      "source_sha256": "edf7172f898c95cb89c875cf1ea8a0c17bcd588390180e704570bcca1b5fb5e6",
+      "output_sha256": "287f1446d46769cceb7c0c67cf19324afff28ae5a4d560c176bbf63a3d165792",
+      "validation": {
+        "file": "walk3_subject4.npz",
+        "frames": 12331,
+        "duration_s": 246.62,
+        "already_present": false,
+        "same_existing_joint_data": null,
+        "max_tracked_position_error_m": 3.8054644023455264e-07,
+        "max_quat_dot_error": 2.2888901041184795e-07,
+        "out_of_limit_frame_fraction": 0.0,
+        "max_joint_limit_excess_rad": 0.0
+      }
+    },
+    {
+      "file": "walk3_subject5.npz",
+      "source": "/home/jvwei/datasets/lafan1_retargeted/chocolate_all_20261024/amp_npz50/walk3_subject5.npz",
+      "group": "lafan_added",
+      "frames": 12331,
+      "duration_s": 246.62,
+      "source_sha256": "f43f5730f0b9868954f8979d1ad4d662aa13b31b854810af5cf41f6b9290f1e6",
+      "output_sha256": "36379ba4f55daf103d4ccbcb1eb8c447c7e0d1a6a7bf8ddfa634a20454382461",
+      "validation": {
+        "file": "walk3_subject5.npz",
+        "frames": 12331,
+        "duration_s": 246.62,
+        "already_present": false,
+        "same_existing_joint_data": null,
+        "max_tracked_position_error_m": 4.044541248582334e-07,
+        "max_quat_dot_error": 2.0319978366600822e-07,
+        "out_of_limit_frame_fraction": 0.0,
+        "max_joint_limit_excess_rad": 0.0
+      }
+    },
+    {
+      "file": "walk4_subject1.npz",
+      "source": "/home/jvwei/datasets/lafan1_retargeted/chocolate_all_20261024/amp_npz50/walk4_subject1.npz",
+      "group": "lafan_added",
+      "frames": 8196,
+      "duration_s": 163.92,
+      "source_sha256": "72a08dfa1f02025bf62122a66cb677c6d6e8239bbfb8c4430e3e846aba900fc5",
+      "output_sha256": "3e30f0b76b6807c507fe9f2ef357fe466f6155a9b8e6d70a8770074f1c8b6068",
+      "validation": {
+        "file": "walk4_subject1.npz",
+        "frames": 8196,
+        "duration_s": 163.92,
+        "already_present": false,
+        "same_existing_joint_data": null,
+        "max_tracked_position_error_m": 3.5918500174147994e-07,
+        "max_quat_dot_error": 1.5884101389751493e-07,
+        "out_of_limit_frame_fraction": 0.0,
+        "max_joint_limit_excess_rad": 0.0
+      }
+    },
+    {
+      "file": "kit_11__WalkingStraightBackwards05_1_stageii.npz",
+      "source": "/home/jvwei/datasets/RGMT/retargeted/chocolate/KIT/npz50/11/WalkingStraightBackwards05_1_stageii.npz",
+      "group": "kit_added",
+      "frames": 331,
+      "duration_s": 6.62,
+      "source_sha256": "f0a2efb4d5d230f2d40c3c8d3fbc6469cb0954f4f66ad5f28d628a4fd2182f4d",
+      "output_sha256": "72adbaa81d6dd6af745056a13878df4c1dc5aaa6c124227ff5d735d2fdbf2b08",
+      "validation": {
+        "file": "11/WalkingStraightBackwards05_1_stageii.npz",
+        "selected": true,
+        "frames": 331,
+        "duration_s": 6.62,
+        "max_position_error_m": 3.65035681300363e-07,
+        "max_quaternion_dot_error": 2.117114585864499e-07,
+        "max_joint_limit_excess_rad": 0.0,
+        "median_horizontal_root_speed_m_s": 0.020751193165779114
+      }
+    },
+    {
+      "file": "kit_291__walking02_stageii.npz",
+      "source": "/home/jvwei/datasets/RGMT/retargeted/chocolate/KIT/npz50/291/walking02_stageii.npz",
+      "group": "kit_added",
+      "frames": 342,
+      "duration_s": 6.84,
+      "source_sha256": "988fede8327f121b8e2769e1546bbb52ab86e2141d58fe03140a85dd47172732",
+      "output_sha256": "60cea6d996a580b871d472153ba3060ee95d857969a462ff0d654a08dc027938",
+      "validation": {
+        "file": "291/walking02_stageii.npz",
+        "selected": true,
+        "frames": 342,
+        "duration_s": 6.84,
+        "max_position_error_m": 3.024345016644503e-07,
+        "max_quaternion_dot_error": 1.9421024743948578e-07,
+        "max_joint_limit_excess_rad": 0.0,
+        "median_horizontal_root_speed_m_s": 0.32614320516586304
+      }
+    },
+    {
+      "file": "kit_3__walk_6m_straight_line06_stageii.npz",
+      "source": "/home/jvwei/datasets/RGMT/retargeted/chocolate/KIT/npz50/3/walk_6m_straight_line06_stageii.npz",
+      "group": "kit_added",
+      "frames": 624,
+      "duration_s": 12.48,
+      "source_sha256": "3870fc04d358af45189540b39e2d7a04d885c033d6037b441575c17d5a9f31a5",
+      "output_sha256": "f988b1c609664218591fc388f80b37b7e59db4204d6c2091c4cb9f7f566628c3",
+      "validation": {
+        "file": "3/walk_6m_straight_line06_stageii.npz",
+        "selected": true,
+        "frames": 624,
+        "duration_s": 12.48,
+        "max_position_error_m": 4.7563748709067433e-07,
+        "max_quaternion_dot_error": 1.9937590445273656e-07,
+        "max_joint_limit_excess_rad": 4.370628658989517e-08,
+        "median_horizontal_root_speed_m_s": 0.5233535766601562
+      }
+    },
+    {
+      "file": "kit_3__walking_forward_4steps_right_stageii.npz",
+      "source": "/home/jvwei/datasets/RGMT/retargeted/chocolate/KIT/npz50/3/walking_forward_4steps_right_stageii.npz",
+      "group": "kit_added",
+      "frames": 251,
+      "duration_s": 5.02,
+      "source_sha256": "ef512e66d53ea36c5b3a7ec3e8dc1cd5c927080895159f2d5ea2e760e59c5303",
+      "output_sha256": "2432c5e2c84713f6ee918ecb6f108db3e6e807691f6a977f1d329e1bd363d87f",
+      "validation": {
+        "file": "3/walking_forward_4steps_right_stageii.npz",
+        "selected": true,
+        "frames": 251,
+        "duration_s": 5.02,
+        "max_position_error_m": 4.934632816169099e-07,
+        "max_quaternion_dot_error": 2.0221199714676175e-07,
+        "max_joint_limit_excess_rad": 0.0,
+        "median_horizontal_root_speed_m_s": 0.24309949576854706
+      }
+    },
+    {
+      "file": "kit_314__walking_fast02_stageii.npz",
+      "source": "/home/jvwei/datasets/RGMT/retargeted/chocolate/KIT/npz50/314/walking_fast02_stageii.npz",
+      "group": "kit_added",
+      "frames": 290,
+      "duration_s": 5.8,
+      "source_sha256": "91bbd97ee5c394f8f9ddef3e323e13236a8ba1e89f0876a550223a96b82d13e9",
+      "output_sha256": "be4b3dc03cbc4640249adc1ef05587791e6cdf9fc9f041540a799b81fcdf9a30",
+      "validation": {
+        "file": "314/walking_fast02_stageii.npz",
+        "selected": true,
+        "frames": 290,
+        "duration_s": 5.8,
+        "max_position_error_m": 4.391438725992458e-07,
+        "max_quaternion_dot_error": 1.9698458575412303e-07,
+        "max_joint_limit_excess_rad": 0.0,
+        "median_horizontal_root_speed_m_s": 0.022467048838734627
+      }
+    },
+    {
+      "file": "kit_314__walking_medium04_stageii.npz",
+      "source": "/home/jvwei/datasets/RGMT/retargeted/chocolate/KIT/npz50/314/walking_medium04_stageii.npz",
+      "group": "kit_added",
+      "frames": 347,
+      "duration_s": 6.94,
+      "source_sha256": "f569fc6a31781fc4f1b9e42397f77e30ab4a18f857990ac2b32517f7d86fa916",
+      "output_sha256": "c2c23e7d74ea7acfd269d1aefeb9e767cb6f569a87e52c5c89eac3cba003a165",
+      "validation": {
+        "file": "314/walking_medium04_stageii.npz",
+        "selected": true,
+        "frames": 347,
+        "duration_s": 6.94,
+        "max_position_error_m": 4.5385228701622093e-07,
+        "max_quaternion_dot_error": 2.3255163150714964e-07,
+        "max_joint_limit_excess_rad": 0.0,
+        "median_horizontal_root_speed_m_s": 0.024831224232912064
+      }
+    },
+    {
+      "file": "kit_314__walking_slow01_stageii.npz",
+      "source": "/home/jvwei/datasets/RGMT/retargeted/chocolate/KIT/npz50/314/walking_slow01_stageii.npz",
+      "group": "kit_added",
+      "frames": 408,
+      "duration_s": 8.16,
+      "source_sha256": "81d1fd17a8ca16b06659641241b7593044ba6dc8e617bcaeb89197a1bd87aca9",
+      "output_sha256": "1acbb579e656e07d33655b3331f398c85926ad5c571e42aeae09920df5702c63",
+      "validation": {
+        "file": "314/walking_slow01_stageii.npz",
+        "selected": true,
+        "frames": 408,
+        "duration_s": 8.16,
+        "max_position_error_m": 3.7946248866715937e-07,
+        "max_quaternion_dot_error": 1.7679841590734213e-07,
+        "max_joint_limit_excess_rad": 0.0,
+        "median_horizontal_root_speed_m_s": 0.10281486064195633
+      }
+    },
+    {
+      "file": "kit_317__run02_stageii.npz",
+      "source": "/home/jvwei/datasets/RGMT/retargeted/chocolate/KIT/npz50/317/run02_stageii.npz",
+      "group": "kit_added",
+      "frames": 60,
+      "duration_s": 1.2,
+      "source_sha256": "c84d97a90935a1bfafb5c7f37f392162a27c3fc5d9813514350b50fe107536c1",
+      "output_sha256": "d12af6082f517a4be3cae294bd3ed718dd559bb49bfcdd093b7db312524c267d",
+      "validation": {
+        "file": "317/run02_stageii.npz",
+        "selected": true,
+        "frames": 60,
+        "duration_s": 1.2,
+        "max_position_error_m": 2.3894566643367643e-07,
+        "max_quaternion_dot_error": 2.2156275214513244e-07,
+        "max_joint_limit_excess_rad": 0.0,
+        "median_horizontal_root_speed_m_s": 2.0492539405822754
+      }
+    },
+    {
+      "file": "kit_359__walking_run04_stageii.npz",
+      "source": "/home/jvwei/datasets/RGMT/retargeted/chocolate/KIT/npz50/359/walking_run04_stageii.npz",
+      "group": "kit_added",
+      "frames": 272,
+      "duration_s": 5.44,
+      "source_sha256": "8a4b02ff2c4079106ce18bab9b2733d262113932a3cedd55ad3074426935cecd",
+      "output_sha256": "0e028065e556cb4b452eb7378cb44ac8a0053a985493b3d4cb0b0ee169ae5057",
+      "validation": {
+        "file": "359/walking_run04_stageii.npz",
+        "selected": true,
+        "frames": 272,
+        "duration_s": 5.44,
+        "max_position_error_m": 3.135334909337706e-07,
+        "max_quaternion_dot_error": 2.400210239450473e-07,
+        "max_joint_limit_excess_rad": 0.0,
+        "median_horizontal_root_speed_m_s": 0.09856981039047241
+      }
+    },
+    {
+      "file": "kit_4__WalkInCounterClockwiseCircle01_stageii.npz",
+      "source": "/home/jvwei/datasets/RGMT/retargeted/chocolate/KIT/npz50/4/WalkInCounterClockwiseCircle01_stageii.npz",
+      "group": "kit_added",
+      "frames": 379,
+      "duration_s": 7.58,
+      "source_sha256": "61f2e07bdb96e28145b4ea3aea088f5299e2d32ad8f593f5c144eafdeee87eec",
+      "output_sha256": "19506432ed78459311a87eaaa985c95776babf4f38ff301e4fa605692954d100",
+      "validation": {
+        "file": "4/WalkInCounterClockwiseCircle01_stageii.npz",
+        "selected": true,
+        "frames": 379,
+        "duration_s": 7.58,
+        "max_position_error_m": 5.702018852499213e-07,
+        "max_quaternion_dot_error": 3.0331544875750183e-07,
+        "max_joint_limit_excess_rad": 0.0,
+        "median_horizontal_root_speed_m_s": 0.5275260210037231
+      }
+    },
+    {
+      "file": "kit_4__WalkingStraightForward09_stageii.npz",
+      "source": "/home/jvwei/datasets/RGMT/retargeted/chocolate/KIT/npz50/4/WalkingStraightForward09_stageii.npz",
+      "group": "kit_added",
+      "frames": 263,
+      "duration_s": 5.26,
+      "source_sha256": "28946541bdc37f73e1df5f0e90f9ece53905c41625148a3d0df46bbe53c10221",
+      "output_sha256": "3fbeb9903c8a1388e6c5263ac4f4bb4dcf8892b618ed081956e67b377a60ab8b",
+      "validation": {
+        "file": "4/WalkingStraightForward09_stageii.npz",
+        "selected": true,
+        "frames": 263,
+        "duration_s": 5.26,
+        "max_position_error_m": 1.9248098692692395e-07,
+        "max_quaternion_dot_error": 2.051975906969261e-07,
+        "max_joint_limit_excess_rad": 0.0,
+        "median_horizontal_root_speed_m_s": 0.21774764358997345
+      }
+    },
+    {
+      "file": "kit_9__WalkInClockwiseCircle01_stageii.npz",
+      "source": "/home/jvwei/datasets/RGMT/retargeted/chocolate/KIT/npz50/9/WalkInClockwiseCircle01_stageii.npz",
+      "group": "kit_added",
+      "frames": 396,
+      "duration_s": 7.92,
+      "source_sha256": "1598e95417bd122cd44533f710d2c8c2ae8a11a17872a89337137346e567b5fe",
+      "output_sha256": "e9d2e96b8c571beb2699a965b62dc537fbf03130844fdb51a6721e483dded69b",
+      "validation": {
+        "file": "9/WalkInClockwiseCircle01_stageii.npz",
+        "selected": true,
+        "frames": 396,
+        "duration_s": 7.92,
+        "max_position_error_m": 3.4646160856910413e-07,
+        "max_quaternion_dot_error": 2.3136332960582706e-07,
+        "max_joint_limit_excess_rad": 0.0,
+        "median_horizontal_root_speed_m_s": 0.4162917137145996
+      }
+    },
+    {
+      "file": "kit_9__WalkingStraightForwards01_stageii.npz",
+      "source": "/home/jvwei/datasets/RGMT/retargeted/chocolate/KIT/npz50/9/WalkingStraightForwards01_stageii.npz",
+      "group": "kit_added",
+      "frames": 329,
+      "duration_s": 6.58,
+      "source_sha256": "fa3b8bc2cf14a1985fbbc8a9c4b4aee23b6fb9c7c2e092ebe78d9a12e423ba63",
+      "output_sha256": "cc406623605d990abe07f80c2292687f6ccba15b2bfd11c95003e5f7438d20af",
+      "validation": {
+        "file": "9/WalkingStraightForwards01_stageii.npz",
+        "selected": true,
+        "frames": 329,
+        "duration_s": 6.58,
+        "max_position_error_m": 3.0084587833434373e-07,
+        "max_quaternion_dot_error": 2.0219615926020396e-07,
+        "max_joint_limit_excess_rad": 0.0,
+        "median_horizontal_root_speed_m_s": 0.14233624935150146
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "source": "/home/jvwei/datasets/lafan1_retargeted/chocolate_all_20261024/amp_npz50/run2_subject4.npz",
+      "reason": "Motion identity already present; keep its original retarget version"
+    },
+    {
+      "source": "/home/jvwei/datasets/lafan1_retargeted/chocolate_all_20261024/amp_npz50/sprint1_subject2.npz",
+      "reason": "Motion identity already present; keep its original retarget version"
+    },
+    {
+      "source": "/home/jvwei/datasets/lafan1_retargeted/chocolate_all_20261024/amp_npz50/sprint1_subject4.npz",
+      "reason": "Motion identity already present; keep its original retarget version"
+    },
+    {
+      "source": "/home/jvwei/datasets/lafan1_retargeted/chocolate_all_20261024/amp_npz50/walk1_subject1.npz",
+      "reason": "Motion identity already present; keep its original retarget version"
+    },
+    {
+      "source": "/home/jvwei/datasets/RGMT/retargeted/chocolate/KIT/npz50/291/nordic_walking03_stageii.npz",
+      "reason": "External interaction or stylized locomotion: nordic"
+    },
+    {
+      "source": "/home/jvwei/datasets/RGMT/retargeted/chocolate/KIT/npz50/291/walk_like_an_egyptian05_stageii.npz",
+      "reason": "External interaction or stylized locomotion: egyptian"
+    },
+    {
+      "source": "/home/jvwei/datasets/RGMT/retargeted/chocolate/KIT/npz50/3/walk_with_left_support06_FrqONi5_stageii.npz",
+      "reason": "External interaction or stylized locomotion: support"
+    },
+    {
+      "source": "/home/jvwei/datasets/RGMT/retargeted/chocolate/KIT/npz50/3/walk_with_left_support06_stageii.npz",
+      "reason": "External interaction or stylized locomotion: support"
+    },
+    {
+      "source": "/home/jvwei/datasets/RGMT/retargeted/chocolate/KIT/npz50/3/walk_with_left_support_table08_stageii.npz",
+      "reason": "External interaction or stylized locomotion: support"
+    },
+    {
+      "source": "/home/jvwei/datasets/RGMT/retargeted/chocolate/KIT/npz50/3/walk_with_right_support02_stageii.npz",
+      "reason": "External interaction or stylized locomotion: support"
+    },
+    {
+      "source": "/home/jvwei/datasets/RGMT/retargeted/chocolate/KIT/npz50/3/walk_with_right_support_table06_stageii.npz",
+      "reason": "External interaction or stylized locomotion: support"
+    },
+    {
+      "source": "/home/jvwei/datasets/RGMT/retargeted/chocolate/KIT/npz50/3/walk_with_support03_stageii.npz",
+      "reason": "External interaction or stylized locomotion: support"
+    },
+    {
+      "source": "/home/jvwei/datasets/RGMT/retargeted/chocolate/KIT/npz50/3/walking_upstairs01_stageii.npz",
+      "reason": "External interaction or stylized locomotion: stairs"
+    },
+    {
+      "source": "/home/jvwei/datasets/RGMT/retargeted/chocolate/KIT/npz50/675/walk_slow_with_handrail_table_beam_left10_stageii.npz",
+      "reason": "External interaction or stylized locomotion: handrail"
+    },
+    {
+      "source": "/home/jvwei/datasets/RGMT/retargeted/chocolate/KIT/npz50/675/walk_slow_with_handrail_table_beam_right05_stageii.npz",
+      "reason": "External interaction or stylized locomotion: handrail"
+    },
+    {
+      "source": "/home/jvwei/datasets/RGMT/retargeted/chocolate/KIT/npz50/675/walk_with_handrail_beam_left09_stageii.npz",
+      "reason": "External interaction or stylized locomotion: handrail"
+    },
+    {
+      "source": "/home/jvwei/datasets/RGMT/retargeted/chocolate/KIT/npz50/675/walk_with_handrail_beam_right10_stageii.npz",
+      "reason": "External interaction or stylized locomotion: handrail"
+    },
+    {
+      "source": "/home/jvwei/datasets/RGMT/retargeted/chocolate/KIT/npz50/675/walk_with_handrail_left02_stageii.npz",
+      "reason": "External interaction or stylized locomotion: handrail"
+    },
+    {
+      "source": "/home/jvwei/datasets/RGMT/retargeted/chocolate/KIT/npz50/675/walk_with_handrail_right02_stageii.npz",
+      "reason": "External interaction or stylized locomotion: handrail"
+    },
+    {
+      "source": "/home/jvwei/datasets/RGMT/retargeted/chocolate/KIT/npz50/675/walk_with_handrail_table_beam_left10_stageii.npz",
+      "reason": "External interaction or stylized locomotion: handrail"
+    },
+    {
+      "source": "/home/jvwei/datasets/RGMT/retargeted/chocolate/KIT/npz50/675/walk_with_handrail_table_beam_right08_stageii.npz",
+      "reason": "External interaction or stylized locomotion: handrail"
+    },
+    {
+      "source": "/home/jvwei/datasets/RGMT/retargeted/chocolate/KIT/npz50/675/walk_with_handrail_table_left003_stageii.npz",
+      "reason": "External interaction or stylized locomotion: handrail"
+    },
+    {
+      "source": "/home/jvwei/datasets/RGMT/retargeted/chocolate/KIT/npz50/675/walk_with_handrail_table_right010_stageii.npz",
+      "reason": "External interaction or stylized locomotion: handrail"
+    },
+    {
+      "source": "/home/jvwei/datasets/RGMT/retargeted/chocolate/KIT/npz50/675/walk_with_table_left02_stageii.npz",
+      "reason": "External interaction or stylized locomotion: table"
+    },
+    {
+      "source": "/home/jvwei/datasets/RGMT/retargeted/chocolate/KIT/npz50/675/walk_with_table_right10_stageii.npz",
+      "reason": "External interaction or stylized locomotion: table"
+    }
+  ]
+}

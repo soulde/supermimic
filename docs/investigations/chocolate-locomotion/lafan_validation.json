@@ -1,0 +1,200 @@
+[
+  {
+    "file": "run1_subject2.npz",
+    "frames": 11891,
+    "duration_s": 237.82,
+    "already_present": false,
+    "same_existing_joint_data": null,
+    "max_tracked_position_error_m": 4.140354936538193e-07,
+    "max_quat_dot_error": 2.125134823671715e-07,
+    "out_of_limit_frame_fraction": 0.0,
+    "max_joint_limit_excess_rad": 0.0
+  },
+  {
+    "file": "run1_subject5.npz",
+    "frames": 11891,
+    "duration_s": 237.82,
+    "already_present": false,
+    "same_existing_joint_data": null,
+    "max_tracked_position_error_m": 4.106419924099214e-07,
+    "max_quat_dot_error": 2.1305749298150545e-07,
+    "out_of_limit_frame_fraction": 0.0,
+    "max_joint_limit_excess_rad": 0.0
+  },
+  {
+    "file": "run2_subject1.npz",
+    "frames": 12241,
+    "duration_s": 244.82,
+    "already_present": false,
+    "same_existing_joint_data": null,
+    "max_tracked_position_error_m": 4.200214256400159e-07,
+    "max_quat_dot_error": 1.9148074636987644e-07,
+    "out_of_limit_frame_fraction": 0.0,
+    "max_joint_limit_excess_rad": 0.0
+  },
+  {
+    "file": "run2_subject4.npz",
+    "frames": 12241,
+    "duration_s": 244.82,
+    "already_present": true,
+    "same_existing_joint_data": false,
+    "max_tracked_position_error_m": 4.898683885201649e-07,
+    "max_quat_dot_error": 1.6070372854670723e-07,
+    "out_of_limit_frame_fraction": 0.0,
+    "max_joint_limit_excess_rad": 0.0
+  },
+  {
+    "file": "sprint1_subject2.npz",
+    "frames": 13656,
+    "duration_s": 273.12,
+    "already_present": true,
+    "same_existing_joint_data": false,
+    "max_tracked_position_error_m": 4.2887481566111774e-07,
+    "max_quat_dot_error": 1.6629209831364733e-07,
+    "out_of_limit_frame_fraction": 0.0,
+    "max_joint_limit_excess_rad": 0.0
+  },
+  {
+    "file": "sprint1_subject4.npz",
+    "frames": 13656,
+    "duration_s": 273.12,
+    "already_present": true,
+    "same_existing_joint_data": false,
+    "max_tracked_position_error_m": 7.300051025893595e-07,
+    "max_quat_dot_error": 1.967145304426765e-07,
+    "out_of_limit_frame_fraction": 0.0,
+    "max_joint_limit_excess_rad": 0.0
+  },
+  {
+    "file": "walk1_subject1.npz",
+    "frames": 13066,
+    "duration_s": 261.32,
+    "already_present": true,
+    "same_existing_joint_data": false,
+    "max_tracked_position_error_m": 4.772622643756108e-07,
+    "max_quat_dot_error": 2.1297916363849367e-07,
+    "out_of_limit_frame_fraction": 0.0,
+    "max_joint_limit_excess_rad": 4.370628658989517e-08
+  },
+  {
+    "file": "walk1_subject2.npz",
+    "frames": 13066,
+    "duration_s": 261.32,
+    "already_present": false,
+    "same_existing_joint_data": null,
+    "max_tracked_position_error_m": 5.59608249517396e-07,
+    "max_quat_dot_error": 2.4545448695789673e-07,
+    "out_of_limit_frame_fraction": 0.0,
+    "max_joint_limit_excess_rad": 0.0
+  },
+  {
+    "file": "walk1_subject5.npz",
+    "frames": 13066,
+    "duration_s": 261.32,
+    "already_present": false,
+    "same_existing_joint_data": null,
+    "max_tracked_position_error_m": 4.045330435353822e-07,
+    "max_quat_dot_error": 2.0637714004401175e-07,
+    "out_of_limit_frame_fraction": 0.0,
+    "max_joint_limit_excess_rad": 0.0
+  },
+  {
+    "file": "walk2_subject1.npz",
+    "frames": 11909,
+    "duration_s": 238.18,
+    "already_present": false,
+    "same_existing_joint_data": null,
+    "max_tracked_position_error_m": 4.485219937677698e-07,
+    "max_quat_dot_error": 2.1762975177530564e-07,
+    "out_of_limit_frame_fraction": 0.0,
+    "max_joint_limit_excess_rad": 4.370628658989517e-08
+  },
+  {
+    "file": "walk2_subject3.npz",
+    "frames": 11909,
+    "duration_s": 238.18,
+    "already_present": false,
+    "same_existing_joint_data": null,
+    "max_tracked_position_error_m": 4.074079490296034e-07,
+    "max_quat_dot_error": 2.2403356081390768e-07,
+    "out_of_limit_frame_fraction": 0.0,
+    "max_joint_limit_excess_rad": 0.0
+  },
+  {
+    "file": "walk2_subject4.npz",
+    "frames": 11909,
+    "duration_s": 238.18,
+    "already_present": false,
+    "same_existing_joint_data": null,
+    "max_tracked_position_error_m": 4.916916136465943e-07,
+    "max_quat_dot_error": 2.0014888413300014e-07,
+    "out_of_limit_frame_fraction": 0.0,
+    "max_joint_limit_excess_rad": 0.0
+  },
+  {
+    "file": "walk3_subject1.npz",
+    "frames": 12331,
+    "duration_s": 246.62,
+    "already_present": false,
+    "same_existing_joint_data": null,
+    "max_tracked_position_error_m": 3.470702540364634e-07,
+    "max_quat_dot_error": 2.2300899904514893e-07,
+    "out_of_limit_frame_fraction": 0.0,
+    "max_joint_limit_excess_rad": 0.0
+  },
+  {
+    "file": "walk3_subject2.npz",
+    "frames": 12331,
+    "duration_s": 246.62,
+    "already_present": false,
+    "same_existing_joint_data": null,
+    "max_tracked_position_error_m": 3.1108637621457547e-07,
+    "max_quat_dot_error": 2.4251892749571624e-07,
+    "out_of_limit_frame_fraction": 0.0,
+    "max_joint_limit_excess_rad": 0.0
+  },
+  {
+    "file": "walk3_subject3.npz",
+    "frames": 12331,
+    "duration_s": 246.62,
+    "already_present": false,
+    "same_existing_joint_data": null,
+    "max_tracked_position_error_m": 3.420531910353075e-07,
+    "max_quat_dot_error": 2.630648279211556e-07,
+    "out_of_limit_frame_fraction": 0.0,
+    "max_joint_limit_excess_rad": 0.0
+  },
+  {
+    "file": "walk3_subject4.npz",
+    "frames": 12331,
+    "duration_s": 246.62,
+    "already_present": false,
+    "same_existing_joint_data": null,
+    "max_tracked_position_error_m": 3.8054644023455264e-07,
+    "max_quat_dot_error": 2.2888901041184795e-07,
+    "out_of_limit_frame_fraction": 0.0,
+    "max_joint_limit_excess_rad": 0.0
+  },
+  {
+    "file": "walk3_subject5.npz",
+    "frames": 12331,
+    "duration_s": 246.62,
+    "already_present": false,
+    "same_existing_joint_data": null,
+    "max_tracked_position_error_m": 4.044541248582334e-07,
+    "max_quat_dot_error": 2.0319978366600822e-07,
+    "out_of_limit_frame_fraction": 0.0,
+    "max_joint_limit_excess_rad": 0.0
+  },
+  {
+    "file": "walk4_subject1.npz",
+    "frames": 8196,
+    "duration_s": 163.92,
+    "already_present": false,
+    "same_existing_joint_data": null,
+    "max_tracked_position_error_m": 3.5918500174147994e-07,
+    "max_quat_dot_error": 1.5884101389751493e-07,
+    "out_of_limit_frame_fraction": 0.0,
+    "max_joint_limit_excess_rad": 0.0
+  }
+]

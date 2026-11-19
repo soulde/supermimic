@@ -37,6 +37,13 @@ def download_registry_motions(registry_name: str | None) -> str | list[str] | No
 def setup_device(device: str | None = None) -> str:
   """Configure torch backends and resolve device."""
   configure_torch_backends()
+  if torch.__version__.startswith("2.9."):
+    # 2.9 inductor still reads allow_tf32 internally, which raises when mjlab
+    # has enabled the newer fp32_precision API. Use one API consistently.
+    torch.backends.cuda.matmul.fp32_precision = "none"
+    torch.backends.cudnn.fp32_precision = "none"
+    torch.backends.cuda.matmul.allow_tf32 = True
+    torch.backends.cudnn.allow_tf32 = True
   return device or ("cuda:0" if torch.cuda.is_available() else "cpu")
 
 
