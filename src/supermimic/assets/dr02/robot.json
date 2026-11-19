@@ -1,0 +1,360 @@
+{
+  "root_body": "base_link",
+  "root_height": 0.9,
+  "action_scale": 0.5,
+  "physics_dt": 0.005,
+  "control_dt": 0.02,
+  "frozen_joints": [
+    "neck_z_joint",
+    "neck_y_joint"
+  ],
+  "joints": {
+    "waist_z_joint": {
+      "default_pos": 0.0,
+      "stiffness": 200.0,
+      "damping": 10.0,
+      "effort_limit": 135.0,
+      "velocity_limit": 20.4,
+      "armature": 0.0
+    },
+    "waist_x_joint": {
+      "default_pos": 0.0,
+      "stiffness": 200.0,
+      "damping": 3.0,
+      "effort_limit": 135.0,
+      "velocity_limit": 20.4,
+      "armature": 0.0
+    },
+    "waist_y_joint": {
+      "default_pos": 0.0,
+      "stiffness": 200.0,
+      "damping": 6.0,
+      "effort_limit": 300.0,
+      "velocity_limit": 19.6,
+      "armature": 0.0
+    },
+    "left_shoulder_y_joint": {
+      "default_pos": 0.0,
+      "stiffness": 100.0,
+      "damping": 5.0,
+      "effort_limit": 135.0,
+      "velocity_limit": 20.4,
+      "armature": 0.0
+    },
+    "left_shoulder_x_joint": {
+      "default_pos": 0.0,
+      "stiffness": 100.0,
+      "damping": 5.0,
+      "effort_limit": 135.0,
+      "velocity_limit": 20.4,
+      "armature": 0.0
+    },
+    "left_shoulder_z_joint": {
+      "default_pos": 0.0,
+      "stiffness": 100.0,
+      "damping": 5.0,
+      "effort_limit": 135.0,
+      "velocity_limit": 20.4,
+      "armature": 0.0
+    },
+    "left_elbow_joint": {
+      "default_pos": 0.0,
+      "stiffness": 100.0,
+      "damping": 5.0,
+      "effort_limit": 135.0,
+      "velocity_limit": 20.4,
+      "armature": 0.0
+    },
+    "left_wrist_z_joint": {
+      "default_pos": 0.0,
+      "stiffness": 80.0,
+      "damping": 3.0,
+      "effort_limit": 48.0,
+      "velocity_limit": 20.4,
+      "armature": 0.01
+    },
+    "left_wrist_y_joint": {
+      "default_pos": 0.0,
+      "stiffness": 80.0,
+      "damping": 3.0,
+      "effort_limit": 48.0,
+      "velocity_limit": 20.4,
+      "armature": 0.01
+    },
+    "left_wrist_x_joint": {
+      "default_pos": 0.0,
+      "stiffness": 80.0,
+      "damping": 3.0,
+      "effort_limit": 48.0,
+      "velocity_limit": 20.4,
+      "armature": 0.01
+    },
+    "right_shoulder_y_joint": {
+      "default_pos": 0.0,
+      "stiffness": 100.0,
+      "damping": 5.0,
+      "effort_limit": 135.0,
+      "velocity_limit": 20.4,
+      "armature": 0.0
+    },
+    "right_shoulder_x_joint": {
+      "default_pos": 0.0,
+      "stiffness": 100.0,
+      "damping": 5.0,
+      "effort_limit": 135.0,
+      "velocity_limit": 20.4,
+      "armature": 0.0
+    },
+    "right_shoulder_z_joint": {
+      "default_pos": 0.0,
+      "stiffness": 100.0,
+      "damping": 5.0,
+      "effort_limit": 135.0,
+      "velocity_limit": 20.4,
+      "armature": 0.0
+    },
+    "right_elbow_joint": {
+      "default_pos": 0.0,
+      "stiffness": 100.0,
+      "damping": 5.0,
+      "effort_limit": 135.0,
+      "velocity_limit": 20.4,
+      "armature": 0.0
+    },
+    "right_wrist_z_joint": {
+      "default_pos": 0.0,
+      "stiffness": 80.0,
+      "damping": 3.0,
+      "effort_limit": 48.0,
+      "velocity_limit": 20.4,
+      "armature": 0.01
+    },
+    "right_wrist_y_joint": {
+      "default_pos": 0.0,
+      "stiffness": 80.0,
+      "damping": 3.0,
+      "effort_limit": 48.0,
+      "velocity_limit": 20.4,
+      "armature": 0.01
+    },
+    "right_wrist_x_joint": {
+      "default_pos": 0.0,
+      "stiffness": 80.0,
+      "damping": 3.0,
+      "effort_limit": 48.0,
+      "velocity_limit": 20.4,
+      "armature": 0.01
+    },
+    "left_hip_y_joint": {
+      "default_pos": 0.0,
+      "stiffness": 300.0,
+      "damping": 10.0,
+      "effort_limit": 300.0,
+      "velocity_limit": 19.6,
+      "armature": 0.0
+    },
+    "left_hip_x_joint": {
+      "default_pos": 0.0,
+      "stiffness": 300.0,
+      "damping": 10.0,
+      "effort_limit": 300.0,
+      "velocity_limit": 19.6,
+      "armature": 0.0
+    },
+    "left_hip_z_joint": {
+      "default_pos": 0.0,
+      "stiffness": 300.0,
+      "damping": 10.0,
+      "effort_limit": 135.0,
+      "velocity_limit": 20.4,
+      "armature": 0.0
+    },
+    "left_knee_joint": {
+      "default_pos": 0.0,
+      "stiffness": 300.0,
+      "damping": 10.0,
+      "effort_limit": 300.0,
+      "velocity_limit": 19.6,
+      "armature": 0.0
+    },
+    "left_ankle_y_joint": {
+      "default_pos": 0.0,
+      "stiffness": 80.0,
+      "damping": 3.0,
+      "effort_limit": 135.0,
+      "velocity_limit": 20.4,
+      "armature": 0.01
+    },
+    "left_ankle_x_joint": {
+      "default_pos": 0.0,
+      "stiffness": 30.0,
+      "damping": 1.0,
+      "effort_limit": 48.0,
+      "velocity_limit": 25.7,
+      "armature": 0.01
+    },
+    "right_hip_y_joint": {
+      "default_pos": 0.0,
+      "stiffness": 300.0,
+      "damping": 10.0,
+      "effort_limit": 300.0,
+      "velocity_limit": 19.6,
+      "armature": 0.0
+    },
+    "right_hip_x_joint": {
+      "default_pos": 0.0,
+      "stiffness": 300.0,
+      "damping": 10.0,
+      "effort_limit": 300.0,
+      "velocity_limit": 19.6,
+      "armature": 0.0
+    },
+    "right_hip_z_joint": {
+      "default_pos": 0.0,
+      "stiffness": 300.0,
+      "damping": 10.0,
+      "effort_limit": 135.0,
+      "velocity_limit": 20.4,
+      "armature": 0.0
+    },
+    "right_knee_joint": {
+      "default_pos": 0.0,
+      "stiffness": 300.0,
+      "damping": 10.0,
+      "effort_limit": 300.0,
+      "velocity_limit": 19.6,
+      "armature": 0.0
+    },
+    "right_ankle_y_joint": {
+      "default_pos": 0.0,
+      "stiffness": 80.0,
+      "damping": 3.0,
+      "effort_limit": 135.0,
+      "velocity_limit": 20.4,
+      "armature": 0.01
+    },
+    "right_ankle_x_joint": {
+      "default_pos": 0.0,
+      "stiffness": 30.0,
+      "damping": 1.0,
+      "effort_limit": 48.0,
+      "velocity_limit": 25.7,
+      "armature": 0.01
+    }
+  },
+  "official_bfs": {
+    "joint_names": [
+      "left_hip_y_joint",
+      "right_hip_y_joint",
+      "waist_z_joint",
+      "left_hip_x_joint",
+      "right_hip_x_joint",
+      "waist_x_joint",
+      "left_hip_z_joint",
+      "right_hip_z_joint",
+      "waist_y_joint",
+      "left_knee_joint",
+      "right_knee_joint",
+      "left_shoulder_y_joint",
+      "right_shoulder_y_joint",
+      "left_ankle_y_joint",
+      "right_ankle_y_joint",
+      "left_shoulder_x_joint",
+      "right_shoulder_x_joint",
+      "left_ankle_x_joint",
+      "right_ankle_x_joint",
+      "left_shoulder_z_joint",
+      "right_shoulder_z_joint",
+      "left_elbow_joint",
+      "right_elbow_joint",
+      "left_wrist_z_joint",
+      "right_wrist_z_joint",
+      "left_wrist_y_joint",
+      "right_wrist_y_joint",
+      "left_wrist_x_joint",
+      "right_wrist_x_joint"
+    ],
+    "body_names": [
+      "base_link",
+      "left_hip_y_link",
+      "right_hip_y_link",
+      "waist_z_link",
+      "left_hip_x_link",
+      "right_hip_x_link",
+      "waist_x_link",
+      "left_hip_z_link",
+      "right_hip_z_link",
+      "body",
+      "left_knee_link",
+      "right_knee_link",
+      "d435_front_link",
+      "d435_head_link",
+      "d435_rear_link",
+      "imu_base_link",
+      "imu_head_link",
+      "left_shoulder_y_link",
+      "lidar_link",
+      "neck_link",
+      "right_shoulder_y_link",
+      "left_ankle_y_link",
+      "right_ankle_y_link",
+      "left_shoulder_x_link",
+      "head_link",
+      "right_shoulder_x_link",
+      "left_ankle_x_link",
+      "right_ankle_x_link",
+      "left_shoulder_z_link",
+      "right_shoulder_z_link",
+      "left_elbow_link",
+      "right_elbow_link",
+      "left_wrist_z_link",
+      "right_wrist_z_link",
+      "left_wrist_y_link",
+      "right_wrist_y_link",
+      "left_wrist_x_link",
+      "right_wrist_x_link",
+      "left_hand_link",
+      "right_hand_link"
+    ]
+  },
+  "gmr_joint_names": [
+    "waist_z_joint",
+    "waist_x_joint",
+    "waist_y_joint",
+    "left_shoulder_y_joint",
+    "left_shoulder_x_joint",
+    "left_shoulder_z_joint",
+    "left_elbow_joint",
+    "left_wrist_z_joint",
+    "left_wrist_y_joint",
+    "left_wrist_x_joint",
+    "right_shoulder_y_joint",
+    "right_shoulder_x_joint",
+    "right_shoulder_z_joint",
+    "right_elbow_joint",
+    "right_wrist_z_joint",
+    "right_wrist_y_joint",
+    "right_wrist_x_joint",
+    "left_hip_y_joint",
+    "left_hip_x_joint",
+    "left_hip_z_joint",
+    "left_knee_joint",
+    "left_ankle_y_joint",
+    "left_ankle_x_joint",
+    "right_hip_y_joint",
+    "right_hip_x_joint",
+    "right_hip_z_joint",
+    "right_knee_joint",
+    "right_ankle_y_joint",
+    "right_ankle_x_joint"
+  ],
+  "provenance": {
+    "repository": "https://github.com/DeepRoboticsLab/deep-robotics-mimic",
+    "commit": "2ebc666f50dce859bcc24d1eed356a9c8b77ceb8",
+    "model_sha256": "c768cea9244d8315325202fca3fa2af3a02e17e190742e5d85c874f3dced4342",
+    "controller_sha256": "fcb7d7b7e4e454cc02292d4f5ac1f74159cf2e9f16153eb8690ebea868aa3e38",
+    "layout_sha256": "0db1468e13e19e298f4c012fcdbfd93766f98feba3e05904419836b513c1eaf5",
+    "gmr_layout_sha256": "5fcaa7ad23a0a8b67d4ff8d506c6b1a168b8434df6b76e12f485b75351aa7682",
+    "gmr_layout_source": "scripts/convert_DR02_pro.py:DR02_pro_JOINT_NAMES"
+  }
+}

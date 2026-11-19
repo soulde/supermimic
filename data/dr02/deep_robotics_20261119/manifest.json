@@ -1,0 +1,588 @@
+{
+  "summary": {
+    "clips": 35,
+    "frames": 232751,
+    "minutes": 77.58366666666667,
+    "fps": 50
+  },
+  "upstream_commit": "2ebc666f50dce859bcc24d1eed356a9c8b77ceb8",
+  "selection": "Official non-interaction examples plus compatible local locomotion; compatibility checks do not certify dynamic feasibility or natural gait.",
+  "files": [
+    {
+      "file": "walk1_subject1.npz",
+      "source": "/home/jvwei/supermimic/.deps/deep-robotics-mimic/dataset/gmr/walk1_subject1.npz",
+      "source_format": "official_bfs",
+      "group": "official_fk",
+      "frames": 13066,
+      "source_sha256": "3a8e8d8b2af2bdc81a4024c44f284667831a1b2f91f9bbbb7ec44c5c9a11a4ec",
+      "output_sha256": "86249d49b49426ac501a3df9f29ff27f386cc9cd69354ba0066d4fb21afef14a",
+      "validation": {
+        "max_joint_limit_excess_rad": 0.0,
+        "sampled_fk_position_error_m": 2.0503604853616686e-05,
+        "sampled_quaternion_dot_error": 2.73209718404388e-07
+      }
+    },
+    {
+      "file": "bow.npz",
+      "source": "/home/jvwei/supermimic/.deps/deep-robotics-mimic/dataset/raw/npz/bow.npz",
+      "source_format": "gmr_npz",
+      "group": "official_gmr",
+      "frames": 386,
+      "source_sha256": "15e262a5f5cb6837da19661e547a4b945690d4909db0b87dc41e4267e50cf32a",
+      "output_sha256": "d7d18ed496467aab5fefd19d18d8bf7c518406950837ceca2fea5466c3ba98a6",
+      "validation": {
+        "max_joint_limit_excess_rad": 0.0
+      }
+    },
+    {
+      "file": "boxing.npz",
+      "source": "/home/jvwei/supermimic/.deps/deep-robotics-mimic/dataset/raw/npz/boxing.npz",
+      "source_format": "gmr_npz",
+      "group": "official_gmr",
+      "frames": 576,
+      "source_sha256": "f0ea2822218febade2b1ef3c8bd5573d7eb3c40d014fe0d0ba54e1a5605a4756",
+      "output_sha256": "0cff7ee7e00e9fb2f5c89c0548a725a55d38c774fa02b4352aa52f365c9637b6",
+      "validation": {
+        "max_joint_limit_excess_rad": 0.0
+      }
+    },
+    {
+      "file": "dance1_subject1.npz",
+      "source": "/home/jvwei/supermimic/.deps/deep-robotics-mimic/dataset/raw/npz/dance1_subject1.npz",
+      "source_format": "gmr_npz",
+      "group": "official_gmr",
+      "frames": 6574,
+      "source_sha256": "60da96d85916fe5873077c98acb22e700469ff9b5ca313b56e7f775f7afb94e8",
+      "output_sha256": "26094d156d0174f33a6434e2cb6276d8b562f6564fd337564a78202c6340c73a",
+      "validation": {
+        "max_joint_limit_excess_rad": 1.831054685652589e-08
+      }
+    },
+    {
+      "file": "wave_hand.npz",
+      "source": "/home/jvwei/supermimic/.deps/deep-robotics-mimic/dataset/raw/npz/wave_hand.npz",
+      "source_format": "gmr_npz",
+      "group": "official_gmr",
+      "frames": 571,
+      "source_sha256": "4ca3dbcb04dc82a548aad01cbffc59ca9fdd1484280efa11a14b12edf38c6a1d",
+      "output_sha256": "df170a501d043af05288da2cb60dcdcbbf55bfc5066ad6077ae2bc93cbdb5933",
+      "validation": {
+        "max_joint_limit_excess_rad": 0.0
+      }
+    },
+    {
+      "file": "run1_subject2.npz",
+      "source": "/home/jvwei/datasets/lafan1_retargeted/lafan1_dr02/amp_npz50/run1_subject2.npz",
+      "source_format": "named",
+      "group": "local_lafan_locomotion",
+      "frames": 11891,
+      "source_sha256": "f5a068b7ac8fafe2f917195ac3ccff3a10ad442b7c141a2cb79acc39ea8c82a3",
+      "output_sha256": "4f61a505fcc3b869f856b005671087c570ca0e0e297618db6f40b640fe721249",
+      "validation": {
+        "max_joint_limit_excess_rad": 0.0,
+        "sampled_fk_position_error_m": 1.9371369232579205e-06,
+        "sampled_quaternion_dot_error": 2.6314937979776687e-06
+      }
+    },
+    {
+      "file": "run1_subject5.npz",
+      "source": "/home/jvwei/datasets/lafan1_retargeted/lafan1_dr02/amp_npz50/run1_subject5.npz",
+      "source_format": "named",
+      "group": "local_lafan_locomotion",
+      "frames": 11891,
+      "source_sha256": "1255acb8be6711bb63ac56ad7465bda8e2f6a87523f1469c72f3158a37108dd6",
+      "output_sha256": "cde44a4fe90fb901ad8ef99723cf2e12037de613c7df134bfacbdb59da7d9a42",
+      "validation": {
+        "max_joint_limit_excess_rad": 0.0,
+        "sampled_fk_position_error_m": 2.054245389293552e-06,
+        "sampled_quaternion_dot_error": 2.5882356664563844e-06
+      }
+    },
+    {
+      "file": "run2_subject1.npz",
+      "source": "/home/jvwei/datasets/lafan1_retargeted/lafan1_dr02/amp_npz50/run2_subject1.npz",
+      "source_format": "named",
+      "group": "local_lafan_locomotion",
+      "frames": 12241,
+      "source_sha256": "143bbc3bffdb18fed63750dec6030973aef5dfff4d734d8fa9980543f5bcb3c5",
+      "output_sha256": "8bdb1033934910c4dc6528f54c0adb0be2d51f478f017250f12f57bffd0f7eb7",
+      "validation": {
+        "max_joint_limit_excess_rad": 0.0,
+        "sampled_fk_position_error_m": 2.0121612925305676e-06,
+        "sampled_quaternion_dot_error": 2.643213889985674e-06
+      }
+    },
+    {
+      "file": "run2_subject4.npz",
+      "source": "/home/jvwei/datasets/lafan1_retargeted/lafan1_dr02/amp_npz50/run2_subject4.npz",
+      "source_format": "named",
+      "group": "local_lafan_locomotion",
+      "frames": 12241,
+      "source_sha256": "69a601b02111f3d67a6f7cc619dea01ac899caa3247787817090cebca6c984fb",
+      "output_sha256": "d21b2bf7b82b9c76146e9863ea650608ffb81e17b4d4b48bc0e68b54a36274b2",
+      "validation": {
+        "max_joint_limit_excess_rad": 0.0,
+        "sampled_fk_position_error_m": 2.006109233065878e-06,
+        "sampled_quaternion_dot_error": 2.7126843633595854e-06
+      }
+    },
+    {
+      "file": "sprint1_subject2.npz",
+      "source": "/home/jvwei/datasets/lafan1_retargeted/lafan1_dr02/amp_npz50/sprint1_subject2.npz",
+      "source_format": "named",
+      "group": "local_lafan_locomotion",
+      "frames": 13656,
+      "source_sha256": "57571302a2a94802167fdca68b9834a060931bb0ad1b363ea32ccf27c4cba542",
+      "output_sha256": "6846ae2daac596a56e9adcee26305a428cbfc4b41f20efecd796958702cae30c",
+      "validation": {
+        "max_joint_limit_excess_rad": 0.0,
+        "sampled_fk_position_error_m": 2.1699544819342442e-06,
+        "sampled_quaternion_dot_error": 2.6293590067449912e-06
+      }
+    },
+    {
+      "file": "sprint1_subject4.npz",
+      "source": "/home/jvwei/datasets/lafan1_retargeted/lafan1_dr02/amp_npz50/sprint1_subject4.npz",
+      "source_format": "named",
+      "group": "local_lafan_locomotion",
+      "frames": 13656,
+      "source_sha256": "bef96df367f31ede031ace4cda79abecce533aeaec0a80723b46657e91bc5a24",
+      "output_sha256": "503b05cd3a8b42dea5e935d571bd0f127f170c02b1841deab9b8047b47fc9abd",
+      "validation": {
+        "max_joint_limit_excess_rad": 0.0,
+        "sampled_fk_position_error_m": 1.975512693097592e-06,
+        "sampled_quaternion_dot_error": 2.559127958434715e-06
+      }
+    },
+    {
+      "file": "walk1_subject2.npz",
+      "source": "/home/jvwei/datasets/lafan1_retargeted/lafan1_dr02/amp_npz50/walk1_subject2.npz",
+      "source_format": "named",
+      "group": "local_lafan_locomotion",
+      "frames": 13066,
+      "source_sha256": "d70520a07ef352b8f07e258e9f53baae381cbb118ca21471322cfae0e692e2cf",
+      "output_sha256": "01b5a77aff743e1fdb83dca166df153c3cfb49de8e93623a16aa7bb1431d837c",
+      "validation": {
+        "max_joint_limit_excess_rad": 0.0,
+        "sampled_fk_position_error_m": 1.9782982240701408e-06,
+        "sampled_quaternion_dot_error": 2.7708498668843617e-06
+      }
+    },
+    {
+      "file": "walk1_subject5.npz",
+      "source": "/home/jvwei/datasets/lafan1_retargeted/lafan1_dr02/amp_npz50/walk1_subject5.npz",
+      "source_format": "named",
+      "group": "local_lafan_locomotion",
+      "frames": 13066,
+      "source_sha256": "93494a5559c56fd9c9f3b6d1a9ed4b9640ad622a22567f67709443bb1f8988fd",
+      "output_sha256": "5bb2fb54f34bc6bb698d034eb031dacf5eecdf93fe55df2ea27dd5e89696e398",
+      "validation": {
+        "max_joint_limit_excess_rad": 0.0,
+        "sampled_fk_position_error_m": 1.958149439040824e-06,
+        "sampled_quaternion_dot_error": 2.626761864688021e-06
+      }
+    },
+    {
+      "file": "walk2_subject1.npz",
+      "source": "/home/jvwei/datasets/lafan1_retargeted/lafan1_dr02/amp_npz50/walk2_subject1.npz",
+      "source_format": "named",
+      "group": "local_lafan_locomotion",
+      "frames": 11909,
+      "source_sha256": "dadf8db9db511707e55988e654f916256343448e89ca4638825cd5c5daa68cf1",
+      "output_sha256": "106bf4cde752ce146b1ff95334f57d8b9c9f72ff09c970b510d76f7094ace98c",
+      "validation": {
+        "max_joint_limit_excess_rad": 0.0,
+        "sampled_fk_position_error_m": 2.080179260344206e-06,
+        "sampled_quaternion_dot_error": 2.774424262774744e-06
+      }
+    },
+    {
+      "file": "walk2_subject3.npz",
+      "source": "/home/jvwei/datasets/lafan1_retargeted/lafan1_dr02/amp_npz50/walk2_subject3.npz",
+      "source_format": "named",
+      "group": "local_lafan_locomotion",
+      "frames": 11909,
+      "source_sha256": "fdfdd0d77ca41b7d55d8199e0a98d764d087f41a4fe4d12f65e4015418121959",
+      "output_sha256": "c06a0e0fd8b00cf40d96a0ad808e3a0b504ff6143f79f8541f27514d3b8946f1",
+      "validation": {
+        "max_joint_limit_excess_rad": 0.0,
+        "sampled_fk_position_error_m": 2.0006637201919197e-06,
+        "sampled_quaternion_dot_error": 2.6841785678577423e-06
+      }
+    },
+    {
+      "file": "walk2_subject4.npz",
+      "source": "/home/jvwei/datasets/lafan1_retargeted/lafan1_dr02/amp_npz50/walk2_subject4.npz",
+      "source_format": "named",
+      "group": "local_lafan_locomotion",
+      "frames": 11909,
+      "source_sha256": "ae3434a7047761b0d292e9ac77fd9c48ccdbcb4da2ebaa5b6f8a144dec2fa2ef",
+      "output_sha256": "34ba9606d76b45d3cd679443b0889f27da458970129614bc1cc33704b4c6fcc3",
+      "validation": {
+        "max_joint_limit_excess_rad": 0.0,
+        "sampled_fk_position_error_m": 1.961490268986843e-06,
+        "sampled_quaternion_dot_error": 2.6435807303215597e-06
+      }
+    },
+    {
+      "file": "walk3_subject1.npz",
+      "source": "/home/jvwei/datasets/lafan1_retargeted/lafan1_dr02/amp_npz50/walk3_subject1.npz",
+      "source_format": "named",
+      "group": "local_lafan_locomotion",
+      "frames": 12331,
+      "source_sha256": "373307bbfa9935c8fa0941952b7ad62626513d5471352fa9d2f0b5901b73307b",
+      "output_sha256": "7d0cc11287463a2987c7070a28b38bc7ed50573fb4edc300c571ddba4ad4d203",
+      "validation": {
+        "max_joint_limit_excess_rad": 0.0,
+        "sampled_fk_position_error_m": 2.1034219070958926e-06,
+        "sampled_quaternion_dot_error": 2.636580494819185e-06
+      }
+    },
+    {
+      "file": "walk3_subject2.npz",
+      "source": "/home/jvwei/datasets/lafan1_retargeted/lafan1_dr02/amp_npz50/walk3_subject2.npz",
+      "source_format": "named",
+      "group": "local_lafan_locomotion",
+      "frames": 12331,
+      "source_sha256": "6f9f10a6e072cccdb71cdeeacf7b642e6740125154b4d790a03d22a87271fb53",
+      "output_sha256": "7140bf457b581243ffe286d84bb0d2af1e5d77b2850b173abceb2f41dddb83e1",
+      "validation": {
+        "max_joint_limit_excess_rad": 0.0,
+        "sampled_fk_position_error_m": 2.017907447082745e-06,
+        "sampled_quaternion_dot_error": 2.6589305313073908e-06
+      }
+    },
+    {
+      "file": "walk3_subject3.npz",
+      "source": "/home/jvwei/datasets/lafan1_retargeted/lafan1_dr02/amp_npz50/walk3_subject3.npz",
+      "source_format": "named",
+      "group": "local_lafan_locomotion",
+      "frames": 12331,
+      "source_sha256": "0c07c483b5eb64dff29f84419c01e8eaf48d97370c5438c98274000442b4e3ec",
+      "output_sha256": "d9e71c58fd8be9a5072bcf7d83b04eae31dbfb5a542bec20e08ce55786574de6",
+      "validation": {
+        "max_joint_limit_excess_rad": 0.0,
+        "sampled_fk_position_error_m": 1.971720179960723e-06,
+        "sampled_quaternion_dot_error": 2.633817613340028e-06
+      }
+    },
+    {
+      "file": "walk3_subject4.npz",
+      "source": "/home/jvwei/datasets/lafan1_retargeted/lafan1_dr02/amp_npz50/walk3_subject4.npz",
+      "source_format": "named",
+      "group": "local_lafan_locomotion",
+      "frames": 12331,
+      "source_sha256": "8f3c0ea43cbdb54ccd556aea69eaab8598ef0f47f007d530abb4d5f2c7268d32",
+      "output_sha256": "45534d6f7b4694c5371bfcbc495594ae43e86d261c20603065428005f9c481b0",
+      "validation": {
+        "max_joint_limit_excess_rad": 0.0,
+        "sampled_fk_position_error_m": 1.9615762603675257e-06,
+        "sampled_quaternion_dot_error": 2.5806894499158517e-06
+      }
+    },
+    {
+      "file": "walk3_subject5.npz",
+      "source": "/home/jvwei/datasets/lafan1_retargeted/lafan1_dr02/amp_npz50/walk3_subject5.npz",
+      "source_format": "named",
+      "group": "local_lafan_locomotion",
+      "frames": 12331,
+      "source_sha256": "4fb29a5c3b73e168b2f849fb5d3c6ec86b30ac07f4edba28a0db6f20a2af0686",
+      "output_sha256": "fdc3079c7b6bc5c756c8e95715a1640d5bf0b0b078bbb3869edd71c06434f77e",
+      "validation": {
+        "max_joint_limit_excess_rad": 0.0,
+        "sampled_fk_position_error_m": 1.9681278202177133e-06,
+        "sampled_quaternion_dot_error": 2.6609936050192573e-06
+      }
+    },
+    {
+      "file": "walk4_subject1.npz",
+      "source": "/home/jvwei/datasets/lafan1_retargeted/lafan1_dr02/amp_npz50/walk4_subject1.npz",
+      "source_format": "named",
+      "group": "local_lafan_locomotion",
+      "frames": 8196,
+      "source_sha256": "8576aaf97fa979058e2dcda20aa54e08bd913b956bbde9826a30d58a56866508",
+      "output_sha256": "83caa3c22312c31c20fac6410e6b2fde8874c7043b4670668e4afb85f5d73574",
+      "validation": {
+        "max_joint_limit_excess_rad": 0.0,
+        "sampled_fk_position_error_m": 2.188029729566221e-06,
+        "sampled_quaternion_dot_error": 2.7045086103960614e-06
+      }
+    },
+    {
+      "file": "kit_11__WalkingStraightBackwards05_1_stageii.npz",
+      "source": "/home/jvwei/datasets/RGMT/retargeted/dr02/KIT/npz50/11/WalkingStraightBackwards05_1_stageii.npz",
+      "source_format": "named",
+      "group": "local_kit_locomotion",
+      "frames": 331,
+      "source_sha256": "c36f742e84e0eac2a943a53ad9a37b9d8880ab914c074a72e18024f3977d8377",
+      "output_sha256": "ba1dbf09cc7c9b92ee124c0715eb67ace56db8a938ad8bcd838343d2aa63b859",
+      "validation": {
+        "max_joint_limit_excess_rad": 0.0,
+        "sampled_fk_position_error_m": 1.5114922602976755e-06,
+        "sampled_quaternion_dot_error": 2.5123840070584436e-06
+      }
+    },
+    {
+      "file": "kit_291__walking02_stageii.npz",
+      "source": "/home/jvwei/datasets/RGMT/retargeted/dr02/KIT/npz50/291/walking02_stageii.npz",
+      "source_format": "named",
+      "group": "local_kit_locomotion",
+      "frames": 342,
+      "source_sha256": "8fa01f14e71a99ccc8e8baea56d964cd6d38f6f6db7a900a8a6d791bcabc48c4",
+      "output_sha256": "0a15f16efe59e642a5eb3191730e86e8cc95fc1303ae8ece5148d52eedcee571",
+      "validation": {
+        "max_joint_limit_excess_rad": 0.0,
+        "sampled_fk_position_error_m": 1.9307186666650544e-06,
+        "sampled_quaternion_dot_error": 2.5426500771530414e-06
+      }
+    },
+    {
+      "file": "kit_3__walk_6m_straight_line06_stageii.npz",
+      "source": "/home/jvwei/datasets/RGMT/retargeted/dr02/KIT/npz50/3/walk_6m_straight_line06_stageii.npz",
+      "source_format": "named",
+      "group": "local_kit_locomotion",
+      "frames": 624,
+      "source_sha256": "4a8c816e933b0fd900844ac21282e28239052dc2ad670ef7ecd7535de0b00fe8",
+      "output_sha256": "433e88917d7c362832c96c3dd9a3b86fc859bb478bd57f0689a6a7e2ba6d2be3",
+      "validation": {
+        "max_joint_limit_excess_rad": 0.0,
+        "sampled_fk_position_error_m": 2.0970875765913277e-06,
+        "sampled_quaternion_dot_error": 2.773499987229755e-06
+      }
+    },
+    {
+      "file": "kit_3__walking_forward_4steps_right_stageii.npz",
+      "source": "/home/jvwei/datasets/RGMT/retargeted/dr02/KIT/npz50/3/walking_forward_4steps_right_stageii.npz",
+      "source_format": "named",
+      "group": "local_kit_locomotion",
+      "frames": 251,
+      "source_sha256": "424535c0c332167bcae31daea2d9b2cf77b913d002f929af5b3128f266f520b3",
+      "output_sha256": "7e9539011cbc3efdef6bc761705866893fc1bb413d40c715476600043bf90b1c",
+      "validation": {
+        "max_joint_limit_excess_rad": 0.0,
+        "sampled_fk_position_error_m": 1.8958796558221636e-06,
+        "sampled_quaternion_dot_error": 2.4398781530710067e-06
+      }
+    },
+    {
+      "file": "kit_314__walking_fast02_stageii.npz",
+      "source": "/home/jvwei/datasets/RGMT/retargeted/dr02/KIT/npz50/314/walking_fast02_stageii.npz",
+      "source_format": "named",
+      "group": "local_kit_locomotion",
+      "frames": 290,
+      "source_sha256": "d9484b3059f860511055122acc1711c590608af26cf52218be43d3cb08f76286",
+      "output_sha256": "cacd1826d9d4495526acf9dad6eb08021d6b5a915c5d10c5badfd82ba7bc1704",
+      "validation": {
+        "max_joint_limit_excess_rad": 0.0,
+        "sampled_fk_position_error_m": 2.0606952830792835e-06,
+        "sampled_quaternion_dot_error": 2.4882061835374003e-06
+      }
+    },
+    {
+      "file": "kit_314__walking_medium04_stageii.npz",
+      "source": "/home/jvwei/datasets/RGMT/retargeted/dr02/KIT/npz50/314/walking_medium04_stageii.npz",
+      "source_format": "named",
+      "group": "local_kit_locomotion",
+      "frames": 347,
+      "source_sha256": "dc72c380721b6c8d38bf201cb3ef780c6ea5b67d8c98be0ed6ff3fa1bdd93a79",
+      "output_sha256": "236e371d1a46dac046b34a784403f4d38be63b74f0ad3de02b71d06ca920a040",
+      "validation": {
+        "max_joint_limit_excess_rad": 0.0,
+        "sampled_fk_position_error_m": 1.8691115350466525e-06,
+        "sampled_quaternion_dot_error": 2.490318921744006e-06
+      }
+    },
+    {
+      "file": "kit_314__walking_slow01_stageii.npz",
+      "source": "/home/jvwei/datasets/RGMT/retargeted/dr02/KIT/npz50/314/walking_slow01_stageii.npz",
+      "source_format": "named",
+      "group": "local_kit_locomotion",
+      "frames": 408,
+      "source_sha256": "89626af772bd2ab709c1e6ad48bd50a7e09776de4547ada2f51d0abe54d429ea",
+      "output_sha256": "37cdb1cac3cdd0360c310887c5a5292d778b15362774eefbb17d3211a07dd794",
+      "validation": {
+        "max_joint_limit_excess_rad": 0.0,
+        "sampled_fk_position_error_m": 1.9029094419642512e-06,
+        "sampled_quaternion_dot_error": 2.4414284840457157e-06
+      }
+    },
+    {
+      "file": "kit_317__run02_stageii.npz",
+      "source": "/home/jvwei/datasets/RGMT/retargeted/dr02/KIT/npz50/317/run02_stageii.npz",
+      "source_format": "named",
+      "group": "local_kit_locomotion",
+      "frames": 60,
+      "source_sha256": "4160eed5e4866474813b16a224c03cf1a56998c693d26b794c584478dbf56135",
+      "output_sha256": "3d62bbdbbe604ba8c82fa662dde4b0ea2f9b680f788414f755ff63119dc0615f",
+      "validation": {
+        "max_joint_limit_excess_rad": 0.0,
+        "sampled_fk_position_error_m": 1.510379040114973e-06,
+        "sampled_quaternion_dot_error": 2.5943239143622066e-06
+      }
+    },
+    {
+      "file": "kit_359__walking_run04_stageii.npz",
+      "source": "/home/jvwei/datasets/RGMT/retargeted/dr02/KIT/npz50/359/walking_run04_stageii.npz",
+      "source_format": "named",
+      "group": "local_kit_locomotion",
+      "frames": 272,
+      "source_sha256": "90243f396dc2d94febad1d2a806be418b04c8a7e5cc26070e2a3c9abc04adc55",
+      "output_sha256": "e5c65aeb6e7b5ab7d522368841efd6ebce3536f992f925914c989b3a1f53027e",
+      "validation": {
+        "max_joint_limit_excess_rad": 0.0,
+        "sampled_fk_position_error_m": 1.6944566711418751e-06,
+        "sampled_quaternion_dot_error": 2.5882903986751415e-06
+      }
+    },
+    {
+      "file": "kit_4__WalkInCounterClockwiseCircle01_stageii.npz",
+      "source": "/home/jvwei/datasets/RGMT/retargeted/dr02/KIT/npz50/4/WalkInCounterClockwiseCircle01_stageii.npz",
+      "source_format": "named",
+      "group": "local_kit_locomotion",
+      "frames": 379,
+      "source_sha256": "9aafcd0ffa8c6e9fcbeb4a91721e037c5e82d9f06113f097b3b85582dbe1d3ec",
+      "output_sha256": "14c8deccad819d22528d197d0d3011b888fec386be720197b9a75aae6218baa5",
+      "validation": {
+        "max_joint_limit_excess_rad": 0.0,
+        "sampled_fk_position_error_m": 2.057172110436767e-06,
+        "sampled_quaternion_dot_error": 2.643585501171941e-06
+      }
+    },
+    {
+      "file": "kit_4__WalkingStraightForward09_stageii.npz",
+      "source": "/home/jvwei/datasets/RGMT/retargeted/dr02/KIT/npz50/4/WalkingStraightForward09_stageii.npz",
+      "source_format": "named",
+      "group": "local_kit_locomotion",
+      "frames": 263,
+      "source_sha256": "75bf25027c858e1e5d2cc0e50336c365fe9369bf73854b307329af9090f503d7",
+      "output_sha256": "c49f4cea01b03fc21f2254fd8787228b136f8e23f361a12f4c729f4b528e0e6e",
+      "validation": {
+        "max_joint_limit_excess_rad": 0.0,
+        "sampled_fk_position_error_m": 1.6812498909168916e-06,
+        "sampled_quaternion_dot_error": 2.5062397530639657e-06
+      }
+    },
+    {
+      "file": "kit_9__WalkInClockwiseCircle01_stageii.npz",
+      "source": "/home/jvwei/datasets/RGMT/retargeted/dr02/KIT/npz50/9/WalkInClockwiseCircle01_stageii.npz",
+      "source_format": "named",
+      "group": "local_kit_locomotion",
+      "frames": 396,
+      "source_sha256": "e797ca72021d5438dde8e68d1b70e3fab93de7e4db8b82940a7a5654027e1b7b",
+      "output_sha256": "c357c9172757a7b26147e0cf4388b0c001a7c1e5c60ce08876d51234276256b2",
+      "validation": {
+        "max_joint_limit_excess_rad": 0.0,
+        "sampled_fk_position_error_m": 2.204766547941883e-06,
+        "sampled_quaternion_dot_error": 2.6275648061790946e-06
+      }
+    },
+    {
+      "file": "kit_9__WalkingStraightForwards01_stageii.npz",
+      "source": "/home/jvwei/datasets/RGMT/retargeted/dr02/KIT/npz50/9/WalkingStraightForwards01_stageii.npz",
+      "source_format": "named",
+      "group": "local_kit_locomotion",
+      "frames": 329,
+      "source_sha256": "8b700a2ed69773b4cb73039bd7a959d78d91ab7d04143317aba86d4e4dec6485",
+      "output_sha256": "e07c033b2ff773dc7731f16eda67bda841e0e9409ce0c80881c7405b08373df0",
+      "validation": {
+        "max_joint_limit_excess_rad": 0.0,
+        "sampled_fk_position_error_m": 1.7254557583279428e-06,
+        "sampled_quaternion_dot_error": 2.4303052474916598e-06
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "file": "dataset/gmr/A5_-_pick_up_box_stageii.npz",
+      "reason": "External box interaction; also exclude its raw source"
+    },
+    {
+      "file": "/home/jvwei/datasets/lafan1_retargeted/lafan1_dr02/amp_npz50/walk1_subject1.npz",
+      "reason": "Keep authoritative official motion identity; avoid duplicate retarget"
+    },
+    {
+      "file": "/home/jvwei/datasets/RGMT/retargeted/dr02/KIT/npz50/291/nordic_walking03_stageii.npz",
+      "reason": "External support/obstacle/prop interaction or stylized gait"
+    },
+    {
+      "file": "/home/jvwei/datasets/RGMT/retargeted/dr02/KIT/npz50/291/walk_like_an_egyptian05_stageii.npz",
+      "reason": "External support/obstacle/prop interaction or stylized gait"
+    },
+    {
+      "file": "/home/jvwei/datasets/RGMT/retargeted/dr02/KIT/npz50/3/walk_with_left_support06_FrqONi5_stageii.npz",
+      "reason": "External support/obstacle/prop interaction or stylized gait"
+    },
+    {
+      "file": "/home/jvwei/datasets/RGMT/retargeted/dr02/KIT/npz50/3/walk_with_left_support06_stageii.npz",
+      "reason": "External support/obstacle/prop interaction or stylized gait"
+    },
+    {
+      "file": "/home/jvwei/datasets/RGMT/retargeted/dr02/KIT/npz50/3/walk_with_left_support_table08_stageii.npz",
+      "reason": "External support/obstacle/prop interaction or stylized gait"
+    },
+    {
+      "file": "/home/jvwei/datasets/RGMT/retargeted/dr02/KIT/npz50/3/walk_with_right_support02_stageii.npz",
+      "reason": "External support/obstacle/prop interaction or stylized gait"
+    },
+    {
+      "file": "/home/jvwei/datasets/RGMT/retargeted/dr02/KIT/npz50/3/walk_with_right_support_table06_stageii.npz",
+      "reason": "External support/obstacle/prop interaction or stylized gait"
+    },
+    {
+      "file": "/home/jvwei/datasets/RGMT/retargeted/dr02/KIT/npz50/3/walk_with_support03_stageii.npz",
+      "reason": "External support/obstacle/prop interaction or stylized gait"
+    },
+    {
+      "file": "/home/jvwei/datasets/RGMT/retargeted/dr02/KIT/npz50/3/walking_upstairs01_stageii.npz",
+      "reason": "External support/obstacle/prop interaction or stylized gait"
+    },
+    {
+      "file": "/home/jvwei/datasets/RGMT/retargeted/dr02/KIT/npz50/675/walk_slow_with_handrail_table_beam_left10_stageii.npz",
+      "reason": "External support/obstacle/prop interaction or stylized gait"
+    },
+    {
+      "file": "/home/jvwei/datasets/RGMT/retargeted/dr02/KIT/npz50/675/walk_slow_with_handrail_table_beam_right05_stageii.npz",
+      "reason": "External support/obstacle/prop interaction or stylized gait"
+    },
+    {
+      "file": "/home/jvwei/datasets/RGMT/retargeted/dr02/KIT/npz50/675/walk_with_handrail_beam_left09_stageii.npz",
+      "reason": "External support/obstacle/prop interaction or stylized gait"
+    },
+    {
+      "file": "/home/jvwei/datasets/RGMT/retargeted/dr02/KIT/npz50/675/walk_with_handrail_beam_right10_stageii.npz",
+      "reason": "External support/obstacle/prop interaction or stylized gait"
+    },
+    {
+      "file": "/home/jvwei/datasets/RGMT/retargeted/dr02/KIT/npz50/675/walk_with_handrail_left02_stageii.npz",
+      "reason": "External support/obstacle/prop interaction or stylized gait"
+    },
+    {
+      "file": "/home/jvwei/datasets/RGMT/retargeted/dr02/KIT/npz50/675/walk_with_handrail_right02_stageii.npz",
+      "reason": "External support/obstacle/prop interaction or stylized gait"
+    },
+    {
+      "file": "/home/jvwei/datasets/RGMT/retargeted/dr02/KIT/npz50/675/walk_with_handrail_table_beam_left10_stageii.npz",
+      "reason": "External support/obstacle/prop interaction or stylized gait"
+    },
+    {
+      "file": "/home/jvwei/datasets/RGMT/retargeted/dr02/KIT/npz50/675/walk_with_handrail_table_beam_right08_stageii.npz",
+      "reason": "External support/obstacle/prop interaction or stylized gait"
+    },
+    {
+      "file": "/home/jvwei/datasets/RGMT/retargeted/dr02/KIT/npz50/675/walk_with_handrail_table_left003_stageii.npz",
+      "reason": "External support/obstacle/prop interaction or stylized gait"
+    },
+    {
+      "file": "/home/jvwei/datasets/RGMT/retargeted/dr02/KIT/npz50/675/walk_with_handrail_table_right010_stageii.npz",
+      "reason": "External support/obstacle/prop interaction or stylized gait"
+    },
+    {
+      "file": "/home/jvwei/datasets/RGMT/retargeted/dr02/KIT/npz50/675/walk_with_table_left02_stageii.npz",
+      "reason": "External support/obstacle/prop interaction or stylized gait"
+    },
+    {
+      "file": "/home/jvwei/datasets/RGMT/retargeted/dr02/KIT/npz50/675/walk_with_table_right10_stageii.npz",
+      "reason": "External support/obstacle/prop interaction or stylized gait"
+    }
+  ]
+}

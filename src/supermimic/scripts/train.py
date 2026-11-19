@@ -37,7 +37,7 @@ class TrainConfig:
       env=env_cfg,
       runner=SuperMimicRunnerCfg(),
       registry_name=None
-      if task_id.endswith("-Chocolate")
+      if task_id.endswith(("-Chocolate", "-DR02"))
       else TrainConfig.registry_name,
     )
 

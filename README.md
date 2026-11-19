@@ -29,9 +29,13 @@ Available task IDs:
 - `SuperMimic-MaxCoord-G1` — maximal coordinates representation
 - `SuperMimic-GenCoord-Chocolate` — Chocolate with generalized coordinates
 - `SuperMimic-MaxCoord-Chocolate` — Chocolate with maximal coordinates
+- `SuperMimic-GenCoord-DR02` — DR02 Pro with generalized coordinates
+- `SuperMimic-MaxCoord-DR02` — DR02 Pro with maximal coordinates
 
 See [Chocolate setup and local motion data](docs/chocolate.md) for model sources,
 motion conversion, controller settings, and validation details.
+See [DR02 setup and official data adapters](docs/dr02.md) for the Deep Robotics
+reference model, data formats and validation scope.
 
 Train a world model and policy:
 

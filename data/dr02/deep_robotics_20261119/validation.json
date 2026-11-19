@@ -1,0 +1,10 @@
+{
+  "dr02_loader_passed": true,
+  "dr02_clips": 35,
+  "dr02_frames": 232751,
+  "sha256_verified_files": 35,
+  "chocolate_conversion_identical_clips": 56,
+  "cpu_model_smoke": "logs/validation/dr02_cpu_20261119/validation.json",
+  "gpu_validation": false,
+  "chocolate_training_untouched": true
+}
