@@ -49,6 +49,7 @@ class BaseRunnerCfg:
   wandb_project: str = "supermimic"
   run_name: str | None = None
   wandb_run_path: str | None = None
+  checkpoint_dir: str | None = None
   headless: bool = True
   buffer_size: int = 1000
   representation: str = "gencoord"  # "gencoord" or "maxcoord"
@@ -207,6 +208,23 @@ def load_wandb_checkpoint(wandb_run_path: str, wm: WorldModel, device: str) -> N
   )
 
 
+def load_local_checkpoint(directory, wm, learner, device: str) -> None:
+  """Warm-start all model weights; optimizers and replay are rebuilt."""
+  directory = Path(directory).expanduser().resolve()
+  names = ["world_model.pt", "actor.pt", "critic.pt"]
+  for name in names:
+    if not (directory / name).is_file():
+      raise FileNotFoundError(directory / name)
+  bundles = {
+    name: torch.load(directory / name, map_location=device, weights_only=True)
+    for name in names
+  }
+  wm.load_bundle(bundles["world_model.pt"])
+  learner.actor.load_state_dict(bundles["actor.pt"], strict=True)
+  learner.critic.load_state_dict(bundles["critic.pt"], strict=True)
+  print(f"[INFO] Warm-started world model, actor and critic from {directory}")
+
+
 class Ratio:
   def __init__(self, ratio: float) -> None:
     self._ratio = ratio
@@ -250,8 +268,12 @@ class BaseRunner[CfgT: BaseRunnerCfg]:
     self.registry_name = registry_name
     self.device = device
 
+    if cfg.checkpoint_dir and cfg.wandb_run_path:
+      raise ValueError("Use only one checkpoint source")
     self._init_common()
     self._init_policy()
+    if cfg.checkpoint_dir:
+      load_local_checkpoint(cfg.checkpoint_dir, self._wm, self.policy_learner, device)
 
     self.logger = Logger(
       run_name=cfg.run_name,
