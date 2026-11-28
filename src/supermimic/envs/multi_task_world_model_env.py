@@ -11,7 +11,7 @@ from supermimic.envs.world_model_env import WorldModelEnv
 from supermimic.tasks.task_spec import build_actor_obs_td
 
 if TYPE_CHECKING:
-  from supermimic.models import Dynamics
+  from supermimic.models import Dynamics, RewardModel
   from supermimic.replay_buffer import ReplayBuffer
   from supermimic.representations import StateRepresentation
   from supermimic.tasks.task_spec import TaskSpec
@@ -32,11 +32,13 @@ class MultiTaskWorldModelEnv(WorldModelEnv):
     representation: StateRepresentation,
     env: Any,
     batch_size: int,
-    replay_buffer: ReplayBuffer,
+    replay_buffer: ReplayBuffer | None,
     task_specs: list[TaskSpec],
     history_length: int,
     termination_softness: float,
     device: str = "cpu",
+    reward_model: RewardModel | None = None,
+    sensor_noise: bool = True,
   ) -> None:
     self.task_specs = task_specs
     assert task_specs[0].name == "motion", "task_specs[0] must be the motion task"
@@ -49,6 +51,8 @@ class MultiTaskWorldModelEnv(WorldModelEnv):
       history_length=history_length,
       termination_softness=termination_softness,
       device=device,
+      reward_model=reward_model,
+      sensor_noise=sensor_noise,
     )
 
   def _build_task_goals(self) -> None:

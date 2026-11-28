@@ -84,6 +84,10 @@ class BpttPolicyLearner:
     for module in (self.wm_env.dynamics, self.wm_env.representation):
       module.eval()
       module.requires_grad_(False)
+    reward_model = getattr(self.wm_env, "reward_model", None)
+    if reward_model is not None:
+      reward_model.eval()
+      reward_model.requires_grad_(False)
     starts = [self.wm_env.sample_initial_states() for _ in range(self.cfg.num_batches)]
     return self._captured_update(torch.stack(starts))
 
@@ -142,6 +146,9 @@ class BpttPolicyLearner:
     """What the captured update reads that Python can rebind."""
     wm = self.wm_env
     modules = [self.actor, wm.dynamics, wm.representation]
+    reward_model = getattr(wm, "reward_model", None)
+    if reward_model is not None:
+      modules.append(reward_model)
     return graph_state(modules, self.actor_optimizers)
 
 

@@ -18,6 +18,8 @@ from mjlab.tasks.registry import list_tasks, load_env_cfg
 from mjlab.tasks.tracking.mdp import MotionCommandCfg
 
 import supermimic.tasks  # noqa: F401
+from supermimic.models import build_mlp
+from supermimic.planning.controller import build_mppi_planner
 from supermimic.runners.run_config import check_representation_matches, load_runner_cfg
 from supermimic.runners.supermimic_runner import build_actor, build_world_model
 from supermimic.scripts.train_utils import setup_device
@@ -38,6 +40,8 @@ class PlayConfig:
   checkpoint_dir: str | None = None
   """Local actor.pt, world_model.pt and original run_config.json, instead of W&B."""
   motion_file: str | None = None
+  mppi: bool | None = None
+  """None follows saved runner.mppi.enabled; True/False overrides it."""
   initial_task: Literal["motion", "velocity"] = "motion"
   """Task selected when the viewer opens. Switch live via the GUI dropdown."""
   device: str | None = None
@@ -71,6 +75,21 @@ def load_play_source(cfg: PlayConfig):
   return runner_cfg, download_model_dir(run), motion_artifacts
 
 
+def load_planning_critic(runner_cfg, wm, model_dir: Path, device: str):
+  """Planner terminal V must come from saved weights, never a random critic."""
+  if not runner_cfg.mppi.enabled or not runner_cfg.mppi.use_terminal_value:
+    return None
+  path = model_dir / "critic.pt"
+  if not path.is_file():
+    raise FileNotFoundError(
+      f"MPPI terminal value requires saved critic weights: {path}"
+    )
+  dim = wm.representation.rep_state_dim + wm.num_goals + wm.sim_context.output_dim
+  critic = build_mlp(dim, runner_cfg.critic_hidden_dims, output_dim=1).to(device)
+  critic.load_state_dict(torch.load(path, map_location=device, weights_only=True))
+  return critic.eval()
+
+
 def play(task_id: str, cfg: PlayConfig) -> None:
   device = setup_device(cfg.device)
 
@@ -81,6 +100,8 @@ def play(task_id: str, cfg: PlayConfig) -> None:
 
   runner_cfg, model_dir, motion_artifacts = load_play_source(cfg)
   check_representation_matches(task_id, runner_cfg.representation)
+  if cfg.mppi is not None:
+    runner_cfg.mppi.enabled = cfg.mppi
 
   command_term = env_cfg.commands["motion"]
   assert isinstance(command_term, MotionCommandCfg)
@@ -119,6 +140,8 @@ def play(task_id: str, cfg: PlayConfig) -> None:
   actor = build_actor(runner_cfg, wm, device)
   actor.load_state_dict(torch.load(model_dir / "actor.pt", map_location=device))
   actor.eval()
+  critic = load_planning_critic(runner_cfg, wm, model_dir, device)
+  planner = build_mppi_planner(runner_cfg, wm, env, actor, critic, device)
 
   wm_vis_model = create_wm_vis_model(env.unwrapped.sim.mj_model)
 
@@ -140,6 +163,7 @@ def play(task_id: str, cfg: PlayConfig) -> None:
       sim_context=wm.sim_context,
       task_specs=actor.task_specs,
       initial_task=cfg.initial_task,
+      planner=planner,
     ).run()
   else:
     import viser
@@ -155,6 +179,7 @@ def play(task_id: str, cfg: PlayConfig) -> None:
       sim_context=wm.sim_context,
       task_specs=actor.task_specs,
       initial_task=cfg.initial_task,
+      planner=planner,
       viser_server=viser.ViserServer(host=cfg.host, port=cfg.port, label="SuperMimic"),
     ).run()
 

@@ -22,8 +22,18 @@ from supermimic.learners.policy_learner import (
   BpttPolicyLearner,
   BpttPolicyLearnerCfg,
 )
+from supermimic.learners.reward_model_learner import RewardModelLearner
 from supermimic.learners.wm_learner import WorldModelLearner, WorldModelLearnerCfg
-from supermimic.models import Dynamics, MultiEncoderAE, build_mlp
+from supermimic.models import (
+  Dynamics,
+  FSQCfg,
+  MultiEncoderAE,
+  RewardModel,
+  RewardModelCfg,
+  build_mlp,
+)
+from supermimic.planning.controller import build_mppi_planner, planner_start
+from supermimic.planning.mppi import MPPICfg
 from supermimic.replay_buffer import FieldSpec, ReplayBuffer
 from supermimic.representations import StateRepresentation, create_representation
 from supermimic.runners.exporter import export_actor_as_onnx
@@ -72,8 +82,12 @@ class SuperMimicRunnerCfg(BaseRunnerCfg):
   max_iterations: int = 1000000
   replay_ratio: int = 16
   latent_dim: int = 32
+  fsq: FSQCfg = field(default_factory=FSQCfg)
+  """Encoder-output quantization; saved and restored with the runner config."""
   actor_hidden_dims: tuple[int, ...] = (2048, 1024, 512, 256)
   critic_hidden_dims: tuple[int, ...] = (256, 128)
+  reward_model: RewardModelCfg = field(default_factory=RewardModelCfg)
+  mppi: MPPICfg = field(default_factory=MPPICfg)
   latent_bc_weight: float = 1e-1
   """Weight on the latent BC loss pulling non-anchor encoders toward the
   anchor encoder's latent on the same state. 0 disables."""
@@ -102,18 +116,52 @@ class WorldModel:
   sim_context: SimContext
   num_goals: int
   num_actions: int
+  reward_model: RewardModel | None = None
 
   def bundle(self) -> dict:
     """The ``world_model.pt`` contents."""
-    return {
+    bundle = {
       "dynamics": self.dynamics.state_dict(),
       "sim_context": self.sim_context.state_dict(),
     }
+    if self.reward_model is not None:
+      bundle["reward_model"] = self.reward_model.state_dict()
+    return bundle
 
-  def load_bundle(self, bundle: dict) -> None:
+  def load_bundle(self, bundle: dict, *, require_reward_model: bool = True) -> None:
     """Load a ``world_model.pt`` bundle."""
     self.dynamics.load_state_dict(bundle["dynamics"])
     self.sim_context.load_state_dict(bundle["sim_context"])
+    if self.reward_model is not None:
+      if "reward_model" in bundle:
+        self.reward_model.load_state_dict(bundle["reward_model"])
+      elif require_reward_model:
+        raise ValueError(
+          "reward_model enabled but checkpoint has no reward_model weights"
+        )
+      else:
+        print(
+          "[WARN] Warm-starting dynamics only; reward_model starts from fresh weights"
+        )
+
+
+def build_reward_model(
+  cfg: BaseRunnerCfg,
+  rep_state_dim: int,
+  num_goals: int,
+  num_actions: int,
+  sim_ctx_dim: int,
+  device: str,
+) -> RewardModel | None:
+  """Optional reward network; None hidden_dims follows the current critic size."""
+  reward_cfg = getattr(cfg, "reward_model", None)
+  if reward_cfg is None or not reward_cfg.enabled:
+    return None
+  hidden_dims = reward_cfg.hidden_dims
+  if hidden_dims is None:
+    hidden_dims = cfg.critic_hidden_dims
+  state_dim = rep_state_dim + num_goals + sim_ctx_dim + num_actions
+  return RewardModel(state_dim, num_actions, hidden_dims).to(device)
 
 
 def build_world_model(cfg: BaseRunnerCfg, env, device: str) -> WorldModel:
@@ -173,6 +221,9 @@ def build_world_model(cfg: BaseRunnerCfg, env, device: str) -> WorldModel:
     sim_context=sim_context,
     num_goals=num_goals,
     num_actions=num_actions,
+    reward_model=build_reward_model(
+      cfg, representation.rep_state_dim, num_goals, num_actions, sim_ctx_dim, device
+    ),
   )
 
 
@@ -192,6 +243,7 @@ def build_actor(
     task_specs=resolve_task_specs(cfg.tasks, representation, wm.num_goals, device),
     slot_mix=cfg.slot_mix,
     latent_dim=cfg.latent_dim,
+    fsq=cfg.fsq,
     hidden_dims=cfg.actor_hidden_dims,
     latent_bc_weight=cfg.latent_bc_weight,
     history_length=cfg.history_length,
@@ -203,7 +255,8 @@ def load_wandb_checkpoint(wandb_run_path: str, wm: WorldModel, device: str) -> N
   print(f"[INFO] Loading World Model from W&B: {wandb_run_path}")
   run = wandb.Api().run(wandb_run_path)
   wm.load_bundle(
-    torch.load(download_model_dir(run) / "world_model.pt", map_location=device)
+    torch.load(download_model_dir(run) / "world_model.pt", map_location=device),
+    require_reward_model=False,
   )
 
 
@@ -286,6 +339,18 @@ class BaseRunner[CfgT: BaseRunnerCfg]:
       self._dynamics, self._representation, self.cfg.wm, device=self.device
     )
 
+    self.reward_model_learner = (
+      RewardModelLearner(
+        wm.reward_model,
+        self._representation,
+        self.motion,
+        self.cfg.reward_model,
+        device=self.device,
+      )
+      if wm.reward_model is not None
+      else None
+    )
+
     self._pending_norm_updates: list[tuple] = []
     self._sim_history: torch.Tensor | None = None
 
@@ -364,6 +429,7 @@ class BaseRunner[CfgT: BaseRunnerCfg]:
       history_length=self.cfg.history_length,
       termination_softness=self.cfg.termination_softness,
       device=self.device,
+      reward_model=self._wm.reward_model,
     )
 
   @property
@@ -373,6 +439,11 @@ class BaseRunner[CfgT: BaseRunnerCfg]:
     return (
       self._representation.actor_obs_mode == "proprio" and self.cfg.history_length > 1
     )
+
+  @property
+  def _stores_rewards(self) -> bool:
+    reward_cfg = getattr(self.cfg, "reward_model", None)
+    return reward_cfg is not None and reward_cfg.enabled
 
   def _buffer_schema(self) -> dict[str, FieldSpec]:
     """Override to customize the replay buffer schema (e.g. extra fields)."""
@@ -384,6 +455,8 @@ class BaseRunner[CfgT: BaseRunnerCfg]:
       "terminated": FieldSpec(dtype=torch.bool),
       "truncated": FieldSpec(dtype=torch.bool),
     }
+    if self._stores_rewards:
+      schema["reward"] = FieldSpec()
     if self._stores_actor_obs:
       schema["actor_obs"] = FieldSpec(
         self._representation.proprio_obs_dim(self._num_actions)
@@ -428,6 +501,8 @@ class BaseRunner[CfgT: BaseRunnerCfg]:
       "terminated": terminated,
       "truncated": truncated,
     }
+    if self._stores_rewards:
+      fields["reward"] = rewards
     if extra_fields:
       fields.update(extra_fields)
     self.replay_buffer.insert(TensorDict(fields, batch_size=[self.env.num_envs]))
@@ -533,6 +608,7 @@ class SuperMimicRunner(BaseRunner[SuperMimicRunnerCfg]):
       history_length=self.cfg.history_length,
       termination_softness=self.cfg.termination_softness,
       device=self.device,
+      reward_model=self._wm.reward_model,
     )
     if torch.cuda.is_available():
       self.wm_env.step = torch.compile(self.wm_env.step)
@@ -548,6 +624,47 @@ class SuperMimicRunner(BaseRunner[SuperMimicRunnerCfg]):
       self.policy_learner = BpttPolicyLearner(
         actor, self.wm_env, policy_cfg, device=self.device
       )
+
+    self.planner = build_mppi_planner(
+      self.cfg,
+      self._wm,
+      self.env,
+      actor,
+      getattr(self.policy_learner, "critic", None),
+      self.device,
+    )
+    self._collection_steps = 0
+    self._model_updates = 0
+    self._collection_task_ids = torch.empty(
+      self.env.num_envs, dtype=torch.long, device=self.device
+    )
+    for task_id, (lo, hi) in enumerate(actor.slot_ranges(self.env.num_envs)):
+      self._collection_task_ids[lo:hi] = task_id
+
+  def _collection_actions(
+    self,
+    actor_td: TensorDict,
+    rep_state: torch.Tensor,
+    aux_state: torch.Tensor,
+    motion_times: torch.Tensor,
+    sim_ctx: torch.Tensor,
+  ) -> torch.Tensor:
+    if (
+      self.planner is None
+      or self._model_updates == 0
+      or self._collection_steps < self.cfg.mppi.warmup_steps
+    ):
+      return self.policy_learner.actor(actor_td)
+    start = planner_start(
+      rep_state,
+      aux_state,
+      self.action_manager.action.clone(),
+      motion_times,
+      sim_ctx,
+      actor_td,
+      self._collection_task_ids,
+    )
+    return self.planner.plan(start, eval_mode=False)
 
   def _build_sim_obs_td(
     self,
@@ -611,7 +728,9 @@ class SuperMimicRunner(BaseRunner[SuperMimicRunnerCfg]):
         rep_state, aux_state, sim_actor_obs, motion_times, sim_ctx
       )
 
-      actions = self.policy_learner.actor(actor_td)
+      actions = self._collection_actions(
+        actor_td, rep_state, aux_state, motion_times, sim_ctx
+      )
 
       extra_fields = {"sim_ctx": sim_ctx}
       if self._stores_actor_obs:
@@ -624,6 +743,9 @@ class SuperMimicRunner(BaseRunner[SuperMimicRunnerCfg]):
         extra_fields=extra_fields,
       )
       self._advance_sim_history(next_obs["actor"].to(self.device), dones)
+      if self.planner is not None:
+        self.planner.reset(dones)
+      self._collection_steps += 1
       terminated = self.env.unwrapped.termination_manager.terminated
       self.logger.process_env_step(rewards, terminated, extras)
 
@@ -689,7 +811,13 @@ class SuperMimicRunner(BaseRunner[SuperMimicRunnerCfg]):
         )
 
         start_wm_time = time.time()
+        if self.reward_model_learner is not None:
+          # Reuse the exact real batches; no additional replay or goal storage.
+          data = list(data)
         wm_logs = self.world_model_learner.update(data)
+        if self.reward_model_learner is not None:
+          wm_logs.update(self.reward_model_learner.update(data))
+        self._model_updates += 1
         wm_learn_time += time.time() - start_wm_time
 
         start_policy_time = time.time()
@@ -698,6 +826,8 @@ class SuperMimicRunner(BaseRunner[SuperMimicRunnerCfg]):
 
         loss_dict.update(wm_logs)
         loss_dict.update(policy_logs)
+        if self.planner is not None:
+          loss_dict.update(self.planner.last_stats)
 
       if step % self.cfg.log_interval == 0:
         elapsed_time = time.time() - start_time

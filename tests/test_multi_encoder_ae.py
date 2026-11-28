@@ -186,3 +186,47 @@ class TestUpdateNormalization:
     vel_norm = actor.goal_normalizers["velocity"]
     assert torch.isfinite(vel_norm._mean).all()
     assert torch.isfinite(vel_norm._std).all()
+
+
+class TestFSQ:
+  def test_exactly_32_levels_and_straight_through_gradient(self):
+    from supermimic.models import FiniteScalarQuantization
+
+    quantizer = FiniteScalarQuantization(32)
+    x = torch.linspace(-10, 10, 10001, requires_grad=True)
+    y = quantizer(x)
+    torch.testing.assert_close(y.unique(), torch.arange(-16, 16) / 16)
+    assert quantizer(torch.zeros(1)).item() == 0
+    y.sum().backward()
+    assert torch.isfinite(x.grad).all()
+    assert x.grad[5000] > 0
+
+  @pytest.mark.parametrize("levels", [1, 2, 3.5, True])
+  def test_invalid_levels(self, levels):
+    from supermimic.models import FiniteScalarQuantization
+
+    with pytest.raises(ValueError, match="levels"):
+      FiniteScalarQuantization(levels)
+
+  def test_both_slots_quantized_history_unchanged(self):
+    actor = _make_actor().eval()
+    obs = make_actor_obs(BATCH)
+    captured = []
+    actor.decoder.register_forward_pre_hook(lambda _m, args: captured.append(args[0]))
+    actor(obs)
+    z = captured[0][:, :LATENT_DIM]
+    torch.testing.assert_close(z * 16, (z * 16).round())
+    torch.testing.assert_close(
+      captured[0][:, LATENT_DIM:], actor.obs_normalizer(obs["history"]).flatten(1)
+    )
+
+  @pytest.mark.parametrize("task", ["motion", "velocity"])
+  def test_export_wrapper_parity(self, task):
+    from supermimic.runners.exporter import _SingleEncoderOnnx
+
+    actor = _make_actor(slot_mix={task: 1.0}).eval()
+    obs = make_actor_obs(BATCH)
+    wrapper = _SingleEncoderOnnx(actor, task, [OBS_DIM]).eval()
+    x = torch.cat([obs["history"].flatten(1), obs[f"goal_{task}"]], -1)
+    torch.testing.assert_close(wrapper(x), actor(obs))
+    assert wrapper.quantizer is actor.quantizer

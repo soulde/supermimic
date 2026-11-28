@@ -20,6 +20,13 @@ def load_runner_cfg(run_config: dict[str, Any]) -> SuperMimicRunnerCfg:
   raw = run_config.get("runner_cfg")
   if not raw:
     raise ValueError("run has no serialized runner_cfg; cannot rebuild its config")
+  if "fsq" not in raw:
+    # Preserve old continuous policies; accept the initial flat FSQ config too.
+    raw = dict(raw)
+    raw["fsq"] = {
+      "enabled": "fsq_levels" in raw,
+      "levels": raw.get("fsq_levels", 32),
+    }
   defaulted: list[str] = []
   cfg = _rebuild(SuperMimicRunnerCfg, raw, defaulted, "")
   if defaulted:
@@ -55,11 +62,11 @@ def _rebuild(cls: type, raw: dict[str, Any], defaulted: list[str], prefix: str) 
 
 def _coerce(hint: Any, value: Any, defaulted: list[str], prefix: str) -> Any:
   origin = get_origin(hint)
-  if origin is tuple and isinstance(value, list):
-    # Flat tuple fields only: a tuple nested inside another hint stays a list.
-    return tuple(value)
   is_union = origin is Union or origin is types.UnionType
   candidates = get_args(hint) if is_union else (hint,)
+  if isinstance(value, list) and any(get_origin(c) is tuple for c in candidates):
+    # JSON erases both tuple fields and optional tuple fields (e.g. RM size).
+    return tuple(value)
   variants = [c for c in candidates if _is_cfg_type(c)]
   if variants and isinstance(value, dict):
     return _rebuild(_pick_variant(variants, value), value, defaulted, prefix)

@@ -65,3 +65,50 @@ def test_representation_must_match_task_id():
     check_representation_matches("SuperMimic-MaxCoord-G1", "gencoord")
   with pytest.raises(ValueError, match="gencoord"):
     check_representation_matches("SuperMimic-GenCoord-G1", "maxcoord")
+
+
+@pytest.mark.parametrize("enabled", [True, False])
+def test_fsq_config_cli_build_and_roundtrip(enabled):
+  from types import SimpleNamespace
+
+  import tyro
+
+  from supermimic.runners.supermimic_runner import build_actor
+  from tests.conftest import make_mock_representation
+
+  cfg = tyro.cli(
+    SuperMimicRunnerCfg,
+    args=["--fsq.levels", "16", "--fsq.enabled" if enabled else "--fsq.no-enabled"],
+  )
+  cfg.actor_hidden_dims = (16,)
+  assert cfg.fsq.levels == 16
+  assert cfg.fsq.enabled == enabled
+  rebuilt = load_runner_cfg({"runner_cfg": _serialized(cfg)})
+  assert rebuilt == cfg
+  wm = SimpleNamespace(
+    representation=make_mock_representation(), num_actions=29, num_goals=114
+  )
+  actor = build_actor(rebuilt, wm, "cpu")
+  import torch
+
+  x = torch.linspace(-2, 2, 32).unsqueeze(0)
+  y = actor.quantizer(x)
+  if enabled:
+    torch.testing.assert_close(y * 8, (y * 8).round())
+  else:
+    torch.testing.assert_close(y, x.tanh())
+
+
+def test_pre_fsq_config_keeps_continuous_latent():
+  raw = _serialized(SuperMimicRunnerCfg())
+  del raw["fsq"]
+  assert not load_runner_cfg({"runner_cfg": raw}).fsq.enabled
+
+
+def test_initial_flat_fsq_config_migrates():
+  raw = _serialized(SuperMimicRunnerCfg())
+  del raw["fsq"]
+  raw["fsq_levels"] = 16
+  rebuilt = load_runner_cfg({"runner_cfg": raw})
+  assert rebuilt.fsq.enabled
+  assert rebuilt.fsq.levels == 16

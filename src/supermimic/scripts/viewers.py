@@ -14,6 +14,8 @@ import torch
 from mjlab.viewer import NativeMujocoViewer, ViserPlayViewer
 
 from supermimic.models import Dynamics
+from supermimic.planning.controller import planner_start
+from supermimic.planning.mppi import MPPIPlanner
 from supermimic.representations import (
   MaxCoordRepresentation,
   StateRepresentation,
@@ -44,7 +46,9 @@ class SuperMimicViewerMixin:
     sim_context: SimContext,
     task_specs: list[TaskSpec],
     initial_task: str = "motion",
+    planner: MPPIPlanner | None = None,
   ) -> None:
+    self.planner = planner
     self.dynamics = dynamics
     self.representation = representation
     self.num_steps_rollout = num_steps_rollout
@@ -98,6 +102,8 @@ class SuperMimicViewerMixin:
     self.curr_pred_rep_state = None
     self.curr_wm_aux = None
     self.last_actions = None
+    if self.planner is not None:
+      self.planner.reset()
 
   def set_task(self, name: str) -> None:
     """Switch the active task. Reroutes the actor through that task's encoder."""
@@ -105,6 +111,8 @@ class SuperMimicViewerMixin:
       raise ValueError(f"Unknown task {name!r}; have {list(self.task_specs)}")
     self.current_task = name
     self.policy.set_slot_mix({name: 1.0})
+    if self.planner is not None:
+      self.planner.reset()
 
   def set_raw_goal(self, task_name: str, idx: int, value: float) -> None:
     """Update one dimension of a task's raw goal."""
@@ -253,10 +261,35 @@ class SuperMimicViewerMixin:
         actor_obs = build_actor_obs_td(
           {self.current_task: actor_goal}, self._gt_history
         )
-        actions = self.policy(actor_obs)
+        if self.planner is None:
+          actions = self.policy(actor_obs)
+        else:
+          task_id = next(
+            i
+            for i, ts in enumerate(self.policy.task_specs)
+            if ts.name == self.current_task
+          )
+          task_ids = torch.full(
+            (gt_rep_state.shape[0],),
+            task_id,
+            device=gt_rep_state.device,
+            dtype=torch.long,
+          )
+          start = planner_start(
+            gt_rep_state,
+            gt_aux,
+            self.env.unwrapped.action_manager.action.clone(),
+            wm_motion_times,
+            self.sim_context.read(self.env.unwrapped),
+            actor_obs,
+            task_ids,
+          )
+          actions = self.planner.plan(start, eval_mode=True)
 
         # Env Step (Ground Truth simulation)
         _, _, dones, _ = self.env.step(actions)
+        if self.planner is not None:
+          self.planner.reset(dones)
         self._step_count += 1
         self._stats_steps += 1
 
@@ -346,6 +379,7 @@ class SuperMimicNativeViewer(SuperMimicViewerMixin, NativeMujocoViewer):
     sim_context: SimContext,
     task_specs: list[TaskSpec],
     initial_task: str = "motion",
+    planner: MPPIPlanner | None = None,
     **kwargs,
   ):
     super().__init__(env, actor, **kwargs)
@@ -356,6 +390,7 @@ class SuperMimicNativeViewer(SuperMimicViewerMixin, NativeMujocoViewer):
       sim_context,
       task_specs,
       initial_task,
+      planner,
     )
     self.setup_wm_visualizer(wm_vis_model)
 
@@ -377,6 +412,7 @@ class SuperMimicViserViewer(SuperMimicViewerMixin, ViserPlayViewer):
     sim_context: SimContext,
     task_specs: list[TaskSpec],
     initial_task: str = "motion",
+    planner: MPPIPlanner | None = None,
     **kwargs,
   ):
     super().__init__(env, actor, **kwargs)
@@ -387,6 +423,7 @@ class SuperMimicViserViewer(SuperMimicViewerMixin, ViserPlayViewer):
       sim_context,
       task_specs,
       initial_task,
+      planner,
     )
     self.setup_wm_visualizer(wm_vis_model, update_every_n_frames=2)
     self.motion_names = motion_names

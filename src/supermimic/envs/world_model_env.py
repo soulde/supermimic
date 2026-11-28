@@ -22,10 +22,11 @@ from typing import TYPE_CHECKING, Any
 import torch
 from tensordict import TensorDict
 
+from supermimic.models import reward_model_state
 from supermimic.replay_buffer import ReplayBuffer
 
 if TYPE_CHECKING:
-  from supermimic.models import Dynamics
+  from supermimic.models import Dynamics, RewardModel
   from supermimic.representations import StateRepresentation
 
 
@@ -43,13 +44,17 @@ class WorldModelEnv(ABC):
     representation: StateRepresentation,
     env: Any,
     batch_size: int,
-    replay_buffer: ReplayBuffer,
+    replay_buffer: ReplayBuffer | None,
     history_length: int,
     termination_softness: float,
     device: str = "cpu",
+    reward_model: RewardModel | None = None,
+    sensor_noise: bool = True,
   ) -> None:
     self.device = device
     self.dynamics = dynamics
+    self.reward_model = reward_model
+    self.sensor_noise = sensor_noise
     self.representation = representation
     self.num_envs = batch_size
     self.replay_buffer = replay_buffer
@@ -111,6 +116,24 @@ class WorldModelEnv(ABC):
     self._on_reset(batch)
     return self.get_observations()
 
+  def reset_from_state(self, start: TensorDict) -> TensorDict:
+    """Reset a planner's independent env from exact current state/history.
+
+    Unlike replay reset, this neither samples nor noises predecessor frames.
+    Models are shared with the learner; rollout buffers belong to this env.
+    """
+    self.num_envs = start.shape[0]
+    self.rep_state = start["rep_state"]
+    self.aux_state = start["aux_state"]
+    self.joint_state = self.representation.joint_state(self.rep_state)
+    self.last_actions = start["prev_action"]
+    self.sim_ctx = start["sim_ctx"]
+    self.motion_times = start["motion_time"]
+    self._update_goal()
+    self._past_sensors = start["history"][:, :-1]
+    self._latest_sensor = start["history"][:, -1]
+    return self.get_observations()
+
   def step(
     self, actions: torch.Tensor
   ) -> tuple[TensorDict, torch.Tensor, torch.Tensor, dict[str, object]]:
@@ -146,7 +169,7 @@ class WorldModelEnv(ABC):
       aux_state=self.aux_state,
       joint_state=self.joint_state,
       last_action=self.last_actions,
-      noisy=True,
+      noisy=self.sensor_noise,
     )
 
   def _sensor_history(self) -> torch.Tensor:
@@ -174,7 +197,8 @@ class WorldModelEnv(ABC):
     reward)``. ``action`` / ``last_action`` are raw policy outputs; Dynamics
     applies the scale/offset transform internally. Termination and reward both
     score the post-step state against the cached reference body state, the way
-    the simulator scores it before advancing the clip.
+    the simulator scores it before advancing the clip. An enabled reward model
+    instead predicts that same transition's reward from pre-step (s, action).
     """
     next_aux_state, next_rep_state = self.dynamics(
       rep_state, action, aux_state, sim_ctx
@@ -184,17 +208,21 @@ class WorldModelEnv(ABC):
       self._ref_body_state
     )
     term_prob = self._compute_term_prob(next_aux_state, ref_body_pos_w, ref_body_quat_w)
-    reward = self.representation.compute_wm_reward_from_reference(
-      next_rep_state,
-      next_aux_state,
-      next_joint_state,
-      action,
-      last_action,
-      ref_body_pos_w,
-      ref_body_quat_w,
-      ref_body_lin_vel_w,
-      ref_body_ang_vel_w,
-    )
+    if self.reward_model is not None:
+      state = reward_model_state(rep_state, self._wm_goal_obs, sim_ctx, last_action)
+      reward = self.reward_model(state, action)
+    else:
+      reward = self.representation.compute_wm_reward_from_reference(
+        next_rep_state,
+        next_aux_state,
+        next_joint_state,
+        action,
+        last_action,
+        ref_body_pos_w,
+        ref_body_quat_w,
+        ref_body_lin_vel_w,
+        ref_body_ang_vel_w,
+      )
     return next_aux_state, next_rep_state, next_joint_state, term_prob, reward
 
   def _compute_term_prob(
@@ -258,6 +286,8 @@ class WorldModelEnv(ABC):
     ``sensor_window`` holds the H sensor frames ending at the init state, and
     ``pad_mask`` flags its clamp-padded slots.
     """
+    if self.replay_buffer is None:
+      raise RuntimeError("planning env requires explicit reset_from_state inputs")
     if self.history_length == 1:
       return self.replay_buffer.sample(1, self.num_envs).squeeze(1)
     window, padded = self.replay_buffer.sample_causal(

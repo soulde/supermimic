@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import math
+from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 import torch
@@ -99,8 +101,93 @@ class Dynamics(nn.Module):
     return [self.state_normalizer, self.action_normalizer]
 
 
+@dataclass
+class RewardModelCfg:
+  """Optional learned reward for imagined rollouts, supervised by real rewards."""
+
+  enabled: bool = False
+  hidden_dims: tuple[int, ...] | None = None
+  """None inherits critic_hidden_dims; an explicit tuple overrides it."""
+  lr: float = 2e-4
+
+  def __post_init__(self) -> None:
+    if not math.isfinite(self.lr) or self.lr <= 0:
+      raise ValueError("reward_model.lr must be positive and finite")
+    if self.hidden_dims is not None and any(
+      type(width) is not int or width <= 0 for width in self.hidden_dims
+    ):
+      raise ValueError("reward_model.hidden_dims must contain positive integers")
+
+
+def reward_model_state(
+  rep_state: torch.Tensor,
+  tracking_goal: torch.Tensor,
+  sim_ctx: torch.Tensor,
+  last_action: torch.Tensor,
+) -> torch.Tensor:
+  """Pre-step Markov state for R(s_t, a_t); shared by replay and imagination."""
+  return torch.cat([rep_state, tracking_goal, sim_ctx, last_action], dim=-1)
+
+
+class RewardModel(nn.Module):
+  """Normalized scalar R(s, a) with the same MLP blocks as the critic.
+
+  Actions are raw policy outputs, including the previous action inside s.
+  Output remains in the simulator's dt-scaled per-step reward units.
+  """
+
+  def __init__(self, state_dim: int, action_dim: int, hidden_dims: tuple[int, ...]):
+    super().__init__()
+    self.input_normalizer = _CudaGraphNormalization(state_dim + action_dim)
+    self.mlp = build_mlp(state_dim + action_dim, hidden_dims, output_dim=1)
+
+  def forward(self, state: torch.Tensor, action: torch.Tensor) -> torch.Tensor:
+    inputs = self.input_normalizer(torch.cat([state, action], dim=-1))
+    return self.mlp(inputs).squeeze(-1)
+
+  @torch.no_grad()
+  def update_normalization(self, state: torch.Tensor, action: torch.Tensor) -> None:
+    normalizer = self.input_normalizer
+    normalizer.train()
+    normalizer.update(torch.cat([state, action], dim=-1).flatten(0, -2))
+    normalizer.eval()
+
+
+@dataclass
+class FSQCfg:
+  """Quantization of goal encoder outputs; latent width is runner.latent_dim."""
+
+  enabled: bool = True
+  levels: int = 32
+  """Number of discrete levels in each latent dimension."""
+
+
+class FiniteScalarQuantization(nn.Module):
+  """Independent scalar quantization with straight-through rounding.
+
+  Uses the FSQ tanh bound and even-level offset (Mentzer et al., 2023).
+  No learned codebook, index packing or latent projection is needed. With
+  32 levels, normalized codes are [-16, ..., 15] / 16, including zero.
+  """
+
+  def __init__(self, levels: int = 32):
+    super().__init__()
+    if type(levels) is not int or levels < 3:
+      raise ValueError("FSQ levels must be an integer >= 3")
+    self.levels = levels
+    self._half_range = (levels - 1) * (1 + 1e-3) / 2
+    self._offset = 0.5 if levels % 2 == 0 else 0.0
+    self._shift = math.atanh(self._offset / self._half_range)
+    self._half_width = levels // 2
+
+  def forward(self, x: torch.Tensor) -> torch.Tensor:
+    bounded = torch.tanh(x + self._shift) * self._half_range - self._offset
+    quantized = bounded + (bounded.round() - bounded).detach()
+    return quantized / self._half_width
+
+
 class MultiEncoderAE(nn.Module):
-  """Per-task goal encoders + shared decoder, tanh-bounded latent.
+  """Per-task goal encoders + shared decoder, FSQ-quantized latent.
 
   Slots are contiguous blocks of the batch routed to each task's encoder.
   ``slot_mix`` is resolved into ``(lo, hi)`` per forward from the current
@@ -128,12 +215,15 @@ class MultiEncoderAE(nn.Module):
     hidden_dims: tuple[int, ...],
     latent_bc_weight: float,
     history_length: int,
+    fsq: FSQCfg | None = None,
   ):
     super().__init__()
     if not task_specs:
       raise ValueError("task_specs must be non-empty")
     self.obs_dim = obs_dim
     self.history_length = history_length
+    fsq = fsq if fsq is not None else FSQCfg()
+    self.quantizer = FiniteScalarQuantization(fsq.levels) if fsq.enabled else nn.Tanh()
     self.latent_dim = latent_dim
     self.latent_bc_weight = latent_bc_weight
     self.task_specs = task_specs
@@ -196,9 +286,16 @@ class MultiEncoderAE(nn.Module):
 
     self._aux_loss = self._compute_aux_loss(obs_td, slots)
 
-    z = torch.cat([torch.tanh(eo) for eo in enc_outs], dim=0)
+    z = self.quantizer(torch.cat(enc_outs, dim=0))
     history_n = self.obs_normalizer(obs_td["history"])
     return self.decoder(torch.cat([z, history_n.flatten(start_dim=1)], dim=-1))
+
+  def forward_for_task(self, obs_td: TensorDict, task_name: str) -> torch.Tensor:
+    """Single-task inference without changing slots or the training BC cache."""
+    goal = self.goal_normalizers[task_name](obs_td[f"goal_{task_name}"])
+    z = self.quantizer(self.encoders[task_name](goal))
+    history = self.obs_normalizer(obs_td["history"]).flatten(start_dim=1)
+    return self.decoder(torch.cat([z, history], dim=-1))
 
   def _compute_aux_loss(
     self, obs_td: TensorDict, slots: list[tuple[int, int]]
